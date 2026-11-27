@@ -8,6 +8,7 @@ export default function Logo({ className = "h-8" }) {
         alt="Berox"
         width={673}
         height={128}
+        sizes="(min-width: 768px) 252px, 190px"
         priority
         className="h-full w-auto [:root[data-theme=light]_&]:hidden"
       />
@@ -16,6 +17,7 @@ export default function Logo({ className = "h-8" }) {
         alt="Berox"
         width={673}
         height={128}
+        sizes="(min-width: 768px) 252px, 190px"
         priority
         className="hidden h-full w-auto [:root[data-theme=light]_&]:block"
       />

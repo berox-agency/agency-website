@@ -5,7 +5,7 @@ import { gsap } from "@/lib/gsap";
 import Logo from "@/components/Logo";
 
 const MIN_TIME = 900;
-const MAX_TIME = 6000;
+const MAX_TIME = 3000;
 const FADE_TIME = 700;
 const SKIP_ATTRIBUTE = "data-skip-preloader";
 
@@ -51,7 +51,6 @@ export default function Preloader({ label }) {
       }
 
       let finished = false;
-      let loaded = document.readyState === "complete";
       let fontsReady = false;
       let minDone = false;
 
@@ -66,18 +65,9 @@ export default function Preloader({ label }) {
       }
 
       function tryFinish() {
-        if (loaded && fontsReady && minDone) {
+        if (fontsReady && minDone) {
           finish();
         }
-      }
-
-      function onLoad() {
-        loaded = true;
-        tryFinish();
-      }
-
-      if (!loaded) {
-        window.addEventListener("load", onLoad);
       }
 
       if (document.fonts && document.fonts.ready) {
@@ -98,7 +88,6 @@ export default function Preloader({ label }) {
 
       return function () {
         finished = true;
-        window.removeEventListener("load", onLoad);
         clearTimeout(minTimer);
         clearTimeout(maxTimer);
       };

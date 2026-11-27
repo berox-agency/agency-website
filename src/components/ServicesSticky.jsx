@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { ScrollTrigger, useDeferredGSAP } from "@/lib/gsap";
 import SectionHeading from "@/components/SectionHeading";
 import MagneticButton from "@/components/MagneticButton";
 import { ServiceIcon, serviceKeys } from "@/components/ServiceIcons";
@@ -34,7 +34,7 @@ export default function ServicesSticky({
   const rootRef = useRef(null);
   const listRef = useRef(null);
 
-  useGSAP(
+  useDeferredGSAP(
     function () {
       const wide = window.matchMedia("(min-width: 1024px)");
 
@@ -119,7 +119,7 @@ export default function ServicesSticky({
           ></span>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-6 inset-e-6 -z-10 select-none text-[9rem] font-semibold leading-none tracking-tighter text-line/70 md:text-[11rem]"
+            className="pointer-events-none absolute -top-6 inset-e-6 -z-10 select-none text-[9rem] font-semibold leading-none tracking-tighter text-numeral md:text-[11rem]"
           >
             {"0" + (i + 1)}
           </span>

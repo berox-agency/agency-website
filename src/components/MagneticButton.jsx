@@ -43,21 +43,30 @@ export default function MagneticButton({
   const fillRef = useRef(null);
 
   useGSAP(
-    function () {
+    function (context, contextSafe) {
       const el = ref.current;
       const fill = fillRef.current;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", function () {
-        const moveX = gsap.quickTo(el, "x", {
-          duration: 1,
-          ease: "elastic.out(1, 0.45)",
-        });
-        const moveY = gsap.quickTo(el, "y", {
-          duration: 1,
-          ease: "elastic.out(1, 0.45)",
-        });
+        let moveX = null;
+        let moveY = null;
         const state = { x: 0, y: 0, r: 0 };
+
+        const ensureMovers = contextSafe(function () {
+          if (moveX) {
+            return;
+          }
+
+          moveX = gsap.quickTo(el, "x", {
+            duration: 1,
+            ease: "elastic.out(1, 0.45)",
+          });
+          moveY = gsap.quickTo(el, "y", {
+            duration: 1,
+            ease: "elastic.out(1, 0.45)",
+          });
+        });
 
         function paint() {
           fill.style.clipPath =
@@ -111,6 +120,8 @@ export default function MagneticButton({
             return;
           }
 
+          ensureMovers();
+
           const rect = el.getBoundingClientRect();
           const dx = event.clientX - (rect.left + rect.width / 2);
           const dy = event.clientY - (rect.top + rect.height / 2);
@@ -121,8 +132,10 @@ export default function MagneticButton({
         function onLeave(event) {
           const point = localPoint(event);
 
-          moveX(0);
-          moveY(0);
+          if (moveX) {
+            moveX(0);
+            moveY(0);
+          }
 
           gsap.to(state, {
             x: point.x,

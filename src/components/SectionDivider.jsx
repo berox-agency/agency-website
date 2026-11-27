@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, useDeferredGSAP } from "@/lib/gsap";
 
 export default function SectionDivider({ className = "" }) {
   const rootRef = useRef(null);
 
-  useGSAP(
+  useDeferredGSAP(
     function () {
       const mm = gsap.matchMedia();
 

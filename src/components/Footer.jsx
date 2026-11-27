@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useDeferredGSAP } from "@/lib/gsap";
+import { loadScrollTo, loadSplitText } from "@/lib/gsap-lazy";
 import MagneticButton from "@/components/MagneticButton";
 import CurrentYear from "@/components/CurrentYear";
 import FullLogo from "./FullLogo";
@@ -80,8 +81,8 @@ export default function Footer({
   const actionsRef = useRef(null);
   const bottomRef = useRef(null);
 
-  const { contextSafe } = useGSAP(
-    function () {
+  const { contextSafe } = useDeferredGSAP(
+    function (context, safe) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", function () {
@@ -90,31 +91,42 @@ export default function Footer({
 
         gsap.set(headingRef.current, { autoAlpha: 1 });
 
-        SplitText.create(headingRef.current, {
-          type: "lines",
-          mask: "lines",
-          autoSplit: true,
-          onSplit: function (self) {
-            tl = gsap.timeline({ paused: true });
-            tl.from(self.lines, {
-              yPercent: 115,
-              duration: 1.1,
-              ease: "power4.out",
-              stagger: 0.12,
-            });
-            tl.from(
-              actionsRef.current,
-              { autoAlpha: 0, y: 40, duration: 0.9, ease: "back.out(1.5)" },
-              ">-0.4",
-            );
+        let cancelled = false;
+        let splitter = null;
 
-            if (played) {
-              tl.progress(1);
+        loadSplitText().then(
+          safe(function (SplitText) {
+            if (cancelled || !headingRef.current) {
+              return;
             }
 
-            return tl;
-          },
-        });
+            splitter = SplitText.create(headingRef.current, {
+              type: "lines",
+              mask: "lines",
+              autoSplit: true,
+              onSplit: function (self) {
+                tl = gsap.timeline({ paused: true });
+                tl.from(self.lines, {
+                  yPercent: 115,
+                  duration: 1.1,
+                  ease: "power4.out",
+                  stagger: 0.12,
+                });
+                tl.from(
+                  actionsRef.current,
+                  { autoAlpha: 0, y: 40, duration: 0.9, ease: "back.out(1.5)" },
+                  ">-0.4",
+                );
+
+                if (played) {
+                  tl.progress(1);
+                }
+
+                return tl;
+              },
+            });
+          }),
+        );
 
         ScrollTrigger.create({
           trigger: headingRef.current,
@@ -168,6 +180,14 @@ export default function Footer({
             },
           },
         );
+
+        return function () {
+          cancelled = true;
+
+          if (splitter) {
+            splitter.revert();
+          }
+        };
       });
 
       return function () {
@@ -185,12 +205,16 @@ export default function Footer({
 
     const distance = window.scrollY;
 
-    gsap.to(window, {
-      scrollTo: { y: 0, autoKill: true },
-      duration: Math.min(Math.max(distance / 2200, 0.9), 2.4),
-      ease: "power3.inOut",
-      overwrite: "auto",
-    });
+    loadScrollTo().then(
+      contextSafe(function () {
+        gsap.to(window, {
+          scrollTo: { y: 0, autoKill: true },
+          duration: Math.min(Math.max(distance / 2200, 0.9), 2.4),
+          ease: "power3.inOut",
+          overwrite: "auto",
+        });
+      }),
+    );
   });
 
   const navItems = [];

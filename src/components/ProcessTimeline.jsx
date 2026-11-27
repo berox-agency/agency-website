@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { ScrollTrigger, useDeferredGSAP } from "@/lib/gsap";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import MagneticButton from "@/components/MagneticButton";
@@ -61,7 +61,7 @@ export default function ProcessTimeline({
   const basePathRef = useRef(null);
   const fillPathRef = useRef(null);
 
-  useGSAP(
+  useDeferredGSAP(
     function () {
       const wrap = wrapRef.current;
       const track = trackRef.current;
