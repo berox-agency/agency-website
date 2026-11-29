@@ -564,8 +564,8 @@ function FormPanel({ mode, ui, delivery }) {
           </p>
         ) : null}
 
-        <div className="mt-2 flex flex-col-reverse gap-5 md:col-span-2 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-sm text-pretty text-sm leading-relaxed text-muted">
+        <div className="mt-2 flex flex-col-reverse items-center gap-5 md:col-span-2 md:flex-row md:justify-between">
+          <p className="max-w-sm text-pretty text-center text-sm leading-relaxed text-muted md:text-start">
             {form.note}
           </p>
           <MagneticButton

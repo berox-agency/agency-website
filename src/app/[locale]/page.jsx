@@ -1,3 +1,4 @@
+import { servicePages } from "@/config/services";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -39,50 +40,25 @@ export default async function HomePage({ params }) {
   const q = await getTranslations("Faq");
   const k = await getTranslations("Work");
   const meta = await getTranslations("Metadata");
+  const x = await getTranslations("Extra");
 
   const base = "/" + locale;
   const workHref = base + "/work";
   const contactHref = base + "/contact";
 
+  const serviceLinks = [];
+  for (let i = 0; i < servicePages.length; i++) {
+    serviceLinks.push({
+      label: n("service" + servicePages[i].index + "Title"),
+      description: n("service" + servicePages[i].index + "Text"),
+      href: base + "/services/" + servicePages[i].slug,
+    });
+  }
+
   const links = [
-    {
-      label: n("services"),
-      href: "#services",
-      children: [
-        {
-          label: n("service1Title"),
-          description: n("service1Text"),
-          href: "#services",
-        },
-        {
-          label: n("service2Title"),
-          description: n("service2Text"),
-          href: "#services",
-        },
-        {
-          label: n("service3Title"),
-          description: n("service3Text"),
-          href: "#services",
-        },
-        {
-          label: n("service4Title"),
-          description: n("service4Text"),
-          href: "#services",
-        },
-        {
-          label: n("service5Title"),
-          description: n("service5Text"),
-          href: "#services",
-        },
-        {
-          label: n("service6Title"),
-          description: n("service6Text"),
-          href: "#services",
-        },
-      ],
-    },
+    { label: n("services"), href: "#services", children: serviceLinks },
     { label: n("work"), href: workHref },
-    { label: n("process"), href: "#process" },
+    { label: x("about"), href: base + "/about" },
     { label: n("contact"), href: contactHref },
   ];
 
@@ -90,7 +66,7 @@ export default async function HomePage({ params }) {
     { label: n("home"), href: "/" },
     { label: n("services"), href: "#services" },
     { label: n("work"), href: "/work" },
-    { label: n("process"), href: "#process" },
+    { label: x("about"), href: "/about" },
     { label: n("contact"), href: "/contact" },
     { label: f("privacy"), href: "/privacy" },
   ];
@@ -117,12 +93,19 @@ export default async function HomePage({ params }) {
     n("service6Title"),
   ];
 
+  const serviceHrefs = [];
+  for (let i = 0; i < servicePages.length; i++) {
+    serviceHrefs.push(base + "/services/" + servicePages[i].slug);
+  }
+
   const servicesProps = {
     eyebrow: s("eyebrow"),
     title: s("title"),
     text: s("text"),
     cta: { label: s("cta"), href: contactHref },
     items: s.raw("items"),
+    learnMore: x("learnMore"),
+    serviceHrefs: serviceHrefs,
   };
 
   const processProps = {

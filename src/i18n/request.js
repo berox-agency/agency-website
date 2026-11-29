@@ -7,7 +7,9 @@ export default getRequestConfig(async function ({ requestLocale }) {
   const locale = hasLocale(routing.locales, requested)
     ? requested
     : routing.defaultLocale;
-  const messages = (await import(`../../messages/${locale}.json`)).default;
+  const base = (await import(`../../messages/${locale}.json`)).default;
+  const pages = (await import(`../../messages/pages.${locale}.json`)).default;
+  const messages = { ...base, ...pages };
 
   return { locale, messages };
 });

@@ -24,7 +24,7 @@ export const siteConfig = {
   name: "Berox",
   url: url,
   indexable: process.env.ALLOW_INDEXING === "true" && url !== PLACEHOLDER_URL,
-  lastModified: new Date("2026-11-25"),
+  lastModified: new Date("2026-11-29"),
   email: "beroxagency@gmail.com",
   phone: "+20 101 805 2927",
   whatsapp: "201018052927",

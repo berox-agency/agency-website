@@ -22,7 +22,7 @@ const inter = Inter({
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-arabic",
   display: "swap",
 });
@@ -61,7 +61,7 @@ const preloaderScript = `
 `;
 
 const noscriptStyles =
-  ".preloader{display:none!important}.motion-hide{visibility:visible!important}";
+  ".preloader{display:none!important}.motion-hide{visibility:visible!important}.motion-soft{opacity:1!important}";
 
 export function generateStaticParams() {
   const params = [];
@@ -110,6 +110,7 @@ export default async function LocaleLayout({ children, params }) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const clientMessages = { Theme: messages.Theme, Nav: messages.Nav };
   const loading = await getTranslations({
     locale: locale,
     namespace: "Loading",
@@ -133,7 +134,7 @@ export default async function LocaleLayout({ children, params }) {
       </head>
       <body className="min-h-screen bg-canvas text-content antialiased">
         <OrganizationJsonLd locale={locale} />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <Preloader label={loading("label")} />
           <SmoothAnchors />
           <ScrollRefresh />

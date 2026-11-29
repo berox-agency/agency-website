@@ -16,7 +16,7 @@ export default function SectionHeading({
     <Reveal className={(center ? "text-center " : "") + className}>
       <p
         className={
-          "motion-hide flex items-center gap-3 text-lg font-medium uppercase tracking-[0.2em] text-muted rtl:tracking-normal " +
+          "motion-soft flex items-center gap-3 text-lg font-medium uppercase tracking-[0.2em] text-muted rtl:tracking-normal " +
           (center ? "justify-center" : "")
         }
       >
@@ -26,7 +26,7 @@ export default function SectionHeading({
       </p>
       <Heading
         className={
-          "motion-hide mt-5 max-w-3xl text-balance text-[clamp(2rem,5vw,3.75rem)] font-semibold leading-[1.08] tracking-tight rtl:leading-[1.3] rtl:tracking-normal " +
+          "motion-soft mt-5 max-w-3xl text-balance text-[clamp(2rem,5vw,3.75rem)] font-semibold leading-[1.08] tracking-tight rtl:leading-[1.3] rtl:tracking-normal " +
           (center ? "mx-auto" : "")
         }
       >
@@ -35,7 +35,7 @@ export default function SectionHeading({
       {text ? (
         <p
           className={
-            "motion-hide mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted md:text-lg " +
+            "motion-soft mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted md:text-lg " +
             (center ? "mx-auto" : "")
           }
         >

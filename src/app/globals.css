@@ -11,6 +11,7 @@
   --content: #E6F4EE;
   --muted: #8DAA9E;
   --danger: #FF8A8A;
+  --numeral: #576F65;
   --dot: #23463A;
   --dot-lit: var(--primary);
   --dot-peak: var(--accent);
@@ -28,6 +29,7 @@
   --content: #0C1F18;
   --muted: #5A7467;
   --danger: #C42B2B;
+  --numeral: #85988F;
   --dot: #C3D6CB;
   --dot-lit: var(--primary);
   --dot-peak: var(--accent);
@@ -43,6 +45,7 @@
   --color-accent: var(--accent);
   --color-content: var(--content);
   --color-muted: var(--muted);
+  --color-numeral: var(--numeral);
   --color-danger: var(--danger);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -68,6 +71,10 @@ html[lang="ar"] body {
 @media (prefers-reduced-motion: no-preference) {
   .motion-hide {
     visibility: hidden;
+  }
+
+  .motion-soft {
+    opacity: 0;
   }
 }
 
@@ -326,6 +333,43 @@ html[lang="ar"] body {
 
   .preloader-logo {
     animation: none;
+  }
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--primary) 38%, transparent);
+  color: var(--content);
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background-color: color-mix(in srgb, var(--primary) 38%, transparent);
+  color: var(--content);
+  text-shadow: none;
+}
+
+.bg-primary::selection,
+.bg-primary ::selection {
+  background-color: color-mix(in srgb, var(--on-primary) 32%, transparent);
+  color: var(--on-primary);
+}
+
+.bg-primary::-moz-selection,
+.bg-primary ::-moz-selection {
+  background-color: color-mix(in srgb, var(--on-primary) 32%, transparent);
+  color: var(--on-primary);
+}
+
+.locale-switch {
+  animation: locale-switch-in 0.2s ease-out both;
+}
+
+@keyframes locale-switch-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

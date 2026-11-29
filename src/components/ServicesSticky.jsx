@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { ScrollTrigger, useDeferredGSAP } from "@/lib/gsap";
 import SectionHeading from "@/components/SectionHeading";
 import MagneticButton from "@/components/MagneticButton";
 import { ServiceIcon, serviceKeys } from "@/components/ServiceIcons";
@@ -30,11 +30,13 @@ export default function ServicesSticky({
   text,
   cta,
   items,
+  learnMore,
+  serviceHrefs,
 }) {
   const rootRef = useRef(null);
   const listRef = useRef(null);
 
-  useGSAP(
+  useDeferredGSAP(
     function () {
       const wide = window.matchMedia("(min-width: 1024px)");
 
@@ -112,14 +114,14 @@ export default function ServicesSticky({
         style={{ "--i": i }}
         className="sticky top-[calc(5.5rem+var(--i)*0.75rem)] mb-5 group-data-[stack=off]/list:static lg:top-[calc(7rem+var(--i)*1.25rem)] lg:mb-10"
       >
-        <article className="relative isolate overflow-hidden rounded-3xl border border-line bg-surface p-7 shadow-[0_-14px_30px_-18px_rgba(0,0,0,0.45)] md:p-10 lg:min-h-92">
+        <article className="relative isolate overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-[0_-14px_30px_-18px_rgba(0,0,0,0.45)] md:p-10 lg:min-h-92">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--primary),transparent)]"
           ></span>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-6 inset-e-6 -z-10 select-none text-[9rem] font-semibold leading-none tracking-tighter text-line/70 md:text-[11rem]"
+            className="pointer-events-none absolute -top-6 inset-e-6 -z-10 select-none text-[9rem] font-semibold leading-none tracking-tighter text-numeral md:text-[11rem]"
           >
             {"0" + (i + 1)}
           </span>
@@ -134,27 +136,36 @@ export default function ServicesSticky({
             {item.text}
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">{points}</ul>
-          <a
-            href={cta.href}
-            className="group mt-9 inline-flex items-center gap-2 text-sm font-semibold text-primary outline-none"
-          >
-            <span className="border-b border-transparent pb-0.5 transition-colors duration-300 group-hover:border-primary group-focus-visible:border-primary">
-              {cta.label}
-            </span>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+          <div className="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+            <a
+              href={cta.href}
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-onprimary shadow-[0_8px_24px_-12px_rgb(var(--primary-rgb)/0.7)] outline-none transition duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:ring-4 focus-visible:ring-primary/40 active:translate-y-0 active:scale-[0.98] sm:h-auto sm:w-auto sm:py-3"
             >
-              <path d="M5 12h14" />
-              <path d="M13 6l6 6-6 6" />
-            </svg>
-          </a>
+              {cta.label}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+              >
+                <path d="M5 12h14" />
+                <path d="M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a
+              href={serviceHrefs[i]}
+              className="group inline-flex h-12 w-full items-center justify-center text-sm font-semibold text-primary outline-none sm:h-auto sm:w-auto"
+            >
+              <span className="underline decoration-primary/40 decoration-2 underline-offset-4 transition-all duration-300 group-hover:decoration-primary group-hover:underline-offset-8 group-focus-visible:decoration-primary group-focus-visible:underline-offset-8">
+                {learnMore}
+              </span>
+              <span className="sr-only"> {item.title}</span>
+            </a>
+          </div>
         </article>
       </li>,
     );

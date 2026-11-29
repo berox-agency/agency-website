@@ -18,8 +18,9 @@ import {
   ExternalIcon,
 } from "@/components/WorkParts";
 import JsonLd from "@/components/JsonLd";
-import { caseStudySchema } from "@/lib/schema";
-import { buildMetadata } from "@/lib/seo";
+import { caseStudySchema, breadcrumbNode } from "@/lib/schema";
+import { siteConfig } from "@/config/site";
+import { buildMetadata, shortDescription } from "@/lib/seo";
 
 const CONTAINER = "mx-auto max-w-site px-6 md:px-10";
 const SECTION = "py-20 md:py-28";
@@ -65,8 +66,16 @@ export async function generateMetadata({ params }) {
     locale: locale,
     path: "/work/" + slug,
     title: project.name + " | " + t("ui.caseStudy") + " | Berox",
-    description: project.summary,
-    images: [{ url: config.cover, alt: project.imageAlt }],
+    description: shortDescription(project.summary, 160),
+    images: [
+      {
+        url: "/og/work-" + slug + ".png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: project.imageAlt,
+      },
+    ],
   });
 }
 
@@ -88,7 +97,7 @@ export default async function CaseStudyPage({ params }) {
 
   const n = await getTranslations("Nav");
 
-  const chrome = await getChrome("/");
+  const chrome = await getChrome("/" + locale);
 
   const tags = [];
   for (let i = 0; i < project.tags.length; i++) {
@@ -284,11 +293,16 @@ export default async function CaseStudyPage({ params }) {
         data={caseStudySchema({
           locale: locale,
           slug: slug,
-          project: project,
-          config: config,
-          homeName: n("home"),
-          workName: n("work"),
-          caseStudyLabel: t("ui.caseStudy"),
+          name: project.name + " | " + t("ui.caseStudy"),
+          description: project.summary,
+          image: siteConfig.url + "/og/work-" + slug + ".png",
+          extraNodes: [
+            breadcrumbNode(locale, [
+              { name: n("home"), path: "/" },
+              { name: n("work"), path: "/work" },
+              { name: project.name, path: "/work/" + slug },
+            ]),
+          ],
         })}
       />
       <Navbar {...chrome.navbar} />

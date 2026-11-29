@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Software Agency in Egypt | Web and Mobile Apps | Berox",
-    "description": "Egypt-based software agency building websites, web apps and Flutter mobile apps for businesses in Egypt, the Gulf and worldwide. Work in English and Arabic."
+    "title": "Software Agency | Web and Mobile Apps | Berox",
+    "description": "Egypt-based software agency building websites, web apps and Flutter mobile apps for businesses in the Middle East and worldwide."
   },
   "Theme": {
     "label": "Change color theme"
@@ -52,7 +52,7 @@
   "Services": {
     "eyebrow": "What we do",
     "title": "One team for everything you ship.",
-    "text": "Berox is an Egypt-based software agency. We design, build and support websites, web apps, Flutter mobile apps for iOS and Android, custom software and SaaS products, AI chatbots and workflow automation. One team handles design, development and post-launch support for businesses in Egypt, the Gulf and worldwide.",
+    "text": "Berox is an Egypt-based software agency. We design, build and support websites, web apps, Flutter mobile apps for iOS and Android, custom software and SaaS products, AI chatbots and workflow automation. One team handles design, development and post-launch support for businesses in the Middle East and worldwide.",
     "cta": "Discuss your project",
     "items": [
       {
@@ -75,7 +75,7 @@
       },
       {
         "title": "Design & Branding",
-        "text": "Interfaces and identities that look credible and are easy to use.",
+        "text": "Interfaces and identities that look credible, and are easy to use across every device.",
         "points": [
           "UI/UX and product design",
           "Visual identity and logo",
@@ -93,7 +93,7 @@
       },
       {
         "title": "AI & Automation",
-        "text": "Put AI to work on repetitive tasks and customer conversations.",
+        "text": "Put AI to work on repetitive tasks and customer conversations, with smart automation that runs around the clock.",
         "points": [
           "Chatbots and assistants",
           "AI integrations",
@@ -225,11 +225,11 @@
             "a": "Changes are welcome. We write up the impact on cost and timeline first, and work on the change starts only after you approve it in writing."
           },
           {
-            "q": "How much does a mobile app cost in Egypt?",
+            "q": "How much does a mobile app cost?",
             "a": "The cost depends on the number of screens and features, integrations, custom design and the content to be created. We do not publish a fixed price list because every app is different. After a discovery call you receive a written proposal with one total price, split by milestone."
           },
           {
-            "q": "How much does a website cost in Egypt?",
+            "q": "How much does a website cost?",
             "a": "The price depends on the number of pages, the features, custom design and how much content must be written. A business website usually takes 2–4 weeks. After a discovery call you receive a written proposal with the scope, milestones and one total price."
           },
           {
@@ -331,16 +331,16 @@
             "a": "We test on real devices and browsers, check performance and accessibility, and fix issues before launch. You also get a review period to check everything yourself."
           },
           {
-            "q": "Do you work with clients outside Egypt?",
-            "a": "Yes. We work remotely with clients worldwide, in English and Arabic, across time zones."
+            "q": "Do you work with clients around the world?",
+            "a": "Yes. We work remotely with clients worldwide, across time zones."
           },
           {
             "q": "What is Flutter and why do you use it for mobile apps?",
             "a": "Flutter is Google's open-source framework for building iOS and Android apps from a single codebase. One codebase means one team builds both apps together, which can reduce build time and maintenance compared with building two separate native apps."
           },
           {
-            "q": "Do you work with clients in Saudi Arabia, the UAE and the Gulf?",
-            "a": "Yes. We work remotely, in English and Arabic, and plan calls around your time zone, whether you are in Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain, Oman or elsewhere. Every project follows the same written proposal, milestones and ownership terms."
+            "q": "Do you work with clients in Saudi Arabia, the UAE and the wider Middle East?",
+            "a": "Yes. We work remotely and plan calls around your time zone, whether you are in Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain, Oman or elsewhere. Every project follows the same written proposal, milestones and ownership terms."
           }
         ]
       },
@@ -404,7 +404,7 @@
           },
           {
             "q": "Can you build an AI chatbot for my business?",
-            "a": "Yes. Chatbots and assistants are part of our AI & Automation service, and they can work in English, Arabic or both. Our AI Booking Assistant concept, for example, is designed to answer questions and book appointments in Egyptian Arabic."
+            "a": "Yes. Chatbots and assistants are part of our AI & Automation service, and they can handle English, Arabic or both. Our AI Booking Assistant concept, for example, is designed to answer questions and book appointments in Egyptian Arabic."
           }
         ]
       }
@@ -573,7 +573,7 @@
                   "id": "facebook",
                   "label": "Facebook"
                 },
-                                {
+                {
                   "id": "tiktok",
                   "label": "TikTok"
                 },
@@ -608,7 +608,7 @@
           "subject": "New call booking",
           "intro": "New free call booking from the Berox website",
           "submit": "Confirm booking",
-          "note": "Times are in Egypt time (Cairo). We confirm your slot by message.",
+          "note": "Times use Cairo time. We confirm your slot by message.",
           "fields": [
             {
               "name": "fullName",
@@ -1286,7 +1286,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Berox is a software agency based in Egypt. We design and build websites, web apps and mobile apps for clients around the world."
+            "text": "Berox is an Egypt-based software agency. We design and build websites, web apps and mobile apps for clients around the world."
           },
           {
             "type": "p",

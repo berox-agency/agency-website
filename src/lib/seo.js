@@ -12,7 +12,6 @@ export function buildMetadata({ locale, path, title, description, images }) {
   languages["x-default"] = "/" + routing.defaultLocale + path;
 
   const url = "/" + locale + path;
-  const suffix = locale === "ar" ? "-ar" : "";
   const alternateLocale = [];
 
   for (let i = 0; i < routing.locales.length; i++) {
@@ -23,13 +22,14 @@ export function buildMetadata({ locale, path, title, description, images }) {
 
   let openGraphImages = [
     {
-      url: "/opengraph-image" + suffix + ".png",
+      url: "/og/brand.png",
       width: 1200,
       height: 630,
-      alt: "Berox | Software Agency",
+      type: "image/png",
+      alt: locale === "ar" ? "بيروكس | وكالة برمجيات" : "Berox | Software Agency",
     },
   ];
-  let twitterImages = ["/twitter-image" + suffix + ".png"];
+  let twitterImages = ["/og/brand.png"];
 
   if (images) {
     openGraphImages = images;
@@ -57,4 +57,15 @@ export function buildMetadata({ locale, path, title, description, images }) {
       images: twitterImages,
     },
   };
+}
+
+export function shortDescription(text, max = 160) {
+  if (!text || text.length <= max) {
+    return text;
+  }
+
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+
+  return (space > 60 ? cut.slice(0, space) : cut).replace(/[\s.,;:\u060C]+$/, "") + "\u2026";
 }

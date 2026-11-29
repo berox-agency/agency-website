@@ -102,7 +102,7 @@ export default function Reveal({
       const entry = {
         node: root,
         play: function () {
-          const found = root.querySelectorAll(".motion-hide");
+          const found = root.querySelectorAll(".motion-hide, .motion-soft");
           const items = [];
 
           for (let i = 0; i < found.length; i++) {
