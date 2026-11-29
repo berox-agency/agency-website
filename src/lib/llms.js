@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { servicePages } from "@/config/services";
 import en from "../../messages/en.json";
 import ar from "../../messages/ar.json";
 
@@ -48,7 +49,7 @@ function header() {
     "",
     "> " + en.Metadata.description,
     "",
-    "Berox is a software agency based in Egypt. It works remotely in English and Arabic with businesses in Egypt, the Gulf and worldwide. Projects start with a free intro call and a written proposal with scope, milestones and one total price. Source code, designs and accounts are transferred to the client after final payment.",
+    "Berox is an Egypt-based software agency. It works remotely with businesses in the Middle East and worldwide. Projects start with a free intro call and a written proposal with scope, milestones and one total price. Source code, designs and accounts are transferred to the client after final payment.",
     "",
   ];
 }
@@ -71,6 +72,9 @@ export function buildLlmsTxt() {
     "- [Our work](" + base + "/en/work): Case studies and demo projects",
   );
   lines.push(
+    "- [About](" + base + "/en/about): Who Berox is, how projects work and the founders",
+  );
+  lines.push(
     "- [Contact](" + base + "/en/contact): Send a message or book a free call",
   );
   lines.push(
@@ -85,7 +89,14 @@ export function buildLlmsTxt() {
   for (let i = 0; i < en.Services.items.length; i++) {
     const item = en.Services.items[i];
     lines.push(
-      "- [" + item.title + "](" + base + "/en#services): " + item.text,
+      "- [" +
+        item.title +
+        "](" +
+        base +
+        "/en/services/" +
+        servicePages[i].slug +
+        "): " +
+        item.text,
     );
   }
   lines.push("");
@@ -123,7 +134,7 @@ export function buildLlmsTxt() {
   lines.push(
     "- [Full content for AI assistants](" +
       base +
-      "/llms-full.txt): Services, case studies and all FAQ answers in English and Arabic",
+      "/llms-full.txt): Services, case studies and all FAQ answers",
   );
   lines.push(
     "- [Sitemap](" + base + "/sitemap.xml): All pages in both languages",

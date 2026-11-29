@@ -1,24 +1,34 @@
 import { getTranslations } from "next-intl/server";
 import { siteConfig } from "@/config/site";
+import { servicePages } from "@/config/services";
 
-export async function getChrome(base) {
-  const n = await getTranslations("Nav");
-  const f = await getTranslations("Footer");
+function translations(locale, namespace) {
+  if (locale) {
+    return getTranslations({ locale: locale, namespace: namespace });
+  }
+
+  return getTranslations(namespace);
+}
+
+export async function getChrome(base, locale) {
+  const n = await translations(locale, "Nav");
+  const f = await translations(locale, "Footer");
+  const x = await translations(locale, "Extra");
   const prefix = base === "/" ? "" : base;
 
   const serviceLinks = [];
-  for (let i = 1; i <= 6; i++) {
+  for (let i = 0; i < servicePages.length; i++) {
     serviceLinks.push({
-      label: n("service" + i + "Title"),
-      description: n("service" + i + "Text"),
-      href: base + "#services",
+      label: n("service" + servicePages[i].index + "Title"),
+      description: n("service" + servicePages[i].index + "Text"),
+      href: prefix + "/services/" + servicePages[i].slug,
     });
   }
 
   const links = [
     { label: n("services"), href: base + "#services", children: serviceLinks },
     { label: n("work"), href: prefix + "/work" },
-    { label: n("process"), href: base + "#process" },
+    { label: x("about"), href: prefix + "/about" },
     { label: n("contact"), href: prefix + "/contact" },
   ];
 
@@ -26,7 +36,7 @@ export async function getChrome(base) {
     { label: n("home"), href: "/" },
     { label: n("services"), href: "/#services" },
     { label: n("work"), href: "/work" },
-    { label: n("process"), href: "/#process" },
+    { label: x("about"), href: "/about" },
     { label: n("contact"), href: "/contact" },
     { label: f("privacy"), href: "/privacy" },
   ];

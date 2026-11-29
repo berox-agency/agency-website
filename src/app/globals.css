@@ -336,6 +336,43 @@ html[lang="ar"] body {
   }
 }
 
+::selection {
+  background-color: color-mix(in srgb, var(--primary) 38%, transparent);
+  color: var(--content);
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background-color: color-mix(in srgb, var(--primary) 38%, transparent);
+  color: var(--content);
+  text-shadow: none;
+}
+
+.bg-primary::selection,
+.bg-primary ::selection {
+  background-color: color-mix(in srgb, var(--on-primary) 32%, transparent);
+  color: var(--on-primary);
+}
+
+.bg-primary::-moz-selection,
+.bg-primary ::-moz-selection {
+  background-color: color-mix(in srgb, var(--on-primary) 32%, transparent);
+  color: var(--on-primary);
+}
+
+.locale-switch {
+  animation: locale-switch-in 0.2s ease-out both;
+}
+
+@keyframes locale-switch-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 html[data-skip-preloader] .preloader {
   display: none;
 }

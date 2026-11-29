@@ -1,13 +1,23 @@
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
 import { workProjects } from "@/config/work";
+import { servicePages } from "@/config/services";
 
 export default function sitemap() {
   const pages = [
     { path: "", priority: 1, frequency: "monthly" },
     { path: "/work", priority: 0.8, frequency: "monthly" },
+    { path: "/about", priority: 0.7, frequency: "yearly" },
     { path: "/contact", priority: 0.7, frequency: "yearly" },
   ];
+
+  for (let i = 0; i < servicePages.length; i++) {
+    pages.push({
+      path: "/services/" + servicePages[i].slug,
+      priority: 0.9,
+      frequency: "monthly",
+    });
+  }
 
   for (let i = 0; i < workProjects.length; i++) {
     pages.push({

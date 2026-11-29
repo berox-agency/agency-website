@@ -4,7 +4,7 @@ export default function manifest() {
     name: "Berox | Software Agency",
     short_name: "Berox",
     description:
-      "Berox is a software agency from Egypt building websites, web apps and mobile apps for businesses worldwide.",
+      "Berox is a software agency building websites, web apps and mobile apps for businesses in the Middle East and worldwide.",
     start_url: "/",
     scope: "/",
     display: "standalone",

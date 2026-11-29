@@ -1,0 +1,561 @@
+{
+  "ServicePages": {
+    "ui": {
+      "back": "All services",
+      "deliverEyebrow": "What you get",
+      "audienceEyebrow": "Who it is for",
+      "processEyebrow": "How we work",
+      "techEyebrow": "Technology",
+      "workEyebrow": "Related work",
+      "workTitle": "See it in practice",
+      "viewCase": "View case study",
+      "faqEyebrow": "FAQ",
+      "faqTitle": "Common questions",
+      "moreEyebrow": "More services",
+      "moreTitle": "Everything else we do",
+      "ctaTitle": "Ready to start?",
+      "ctaText": "Tell us what you need. After a free intro call you get a written proposal with the scope, milestones and one total price.",
+      "ctaButton": "Book a free call",
+      "ctaSecondary": "See our work",
+      "stepLabel": "Step"
+    },
+    "items": {
+      "web-development": {
+        "metaTitle": "Web Development | Websites & E-commerce | Berox",
+        "metaDescription": "Berox builds fast, search-friendly websites, e-commerce stores and web apps with Next.js and React for businesses in the Middle East and worldwide.",
+        "serviceType": "Web development",
+        "h1": "Websites and web apps that turn visitors into customers",
+        "lead": "We design and build business websites, landing pages, e-commerce stores and web applications with Next.js and React. Every site loads fast on mobile and is easy for search engines to understand.",
+        "deliverTitle": "Web projects we build",
+        "deliver": [
+          {
+            "title": "Business websites and landing pages",
+            "text": "Clear pages that explain what you offer and make it easy to contact you or book a call."
+          },
+          {
+            "title": "E-commerce stores",
+            "text": "Product catalogs, carts and checkout built for speed on mobile and connected to the tools you use."
+          },
+          {
+            "title": "Web apps and portals",
+            "text": "Customer portals, booking systems and internal tools with sign-in, roles and dashboards."
+          },
+          {
+            "title": "Search-friendly by default",
+            "text": "Clean page structure, fast loading, correct titles and descriptions, and structured data for search engines and AI assistants."
+          },
+          {
+            "title": "Arabic and right-to-left support",
+            "text": "Proper right-to-left layouts, designed in from the start."
+          }
+        ],
+        "audienceTitle": "Built for businesses that",
+        "audience": [
+          "Are launching their first website",
+          "Want to move online or replace a slow store",
+          "Need a customer portal or booking system"
+        ],
+        "processTitle": "From brief to live website",
+        "process": [
+          {
+            "title": "Discover",
+            "text": "In a free intro call we agree goals, pages and scope. You then receive a written proposal with milestones and one total price."
+          },
+          {
+            "title": "Design",
+            "text": "You approve wireframes and the visual design before any code is written."
+          },
+          {
+            "title": "Build",
+            "text": "We develop in short cycles and show working demos along the way."
+          },
+          {
+            "title": "Launch and support",
+            "text": "We test on real devices, deploy, hand everything over and stay available for updates."
+          }
+        ],
+        "techTitle": "Technology we use",
+        "tech": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "NestJS"
+        ],
+        "faq": [
+          {
+            "q": "How long does a website take?",
+            "a": "It depends on the number of pages and features. A focused business website is a much smaller project than an online store. You receive a timeline in the written proposal after the free intro call."
+          },
+          {
+            "q": "Will my website rank on Google?",
+            "a": "We build the technical foundation: clean structure, fast loading, correct titles and descriptions, and structured data. Nobody can guarantee a ranking, because it also depends on content, competition and time."
+          },
+          {
+            "q": "Can you build websites with Arabic support?",
+            "a": "Yes. We build websites with proper right-to-left layouts for Arabic."
+          },
+          {
+            "q": "Do I own the website when it is finished?",
+            "a": "Yes. Source code, designs and accounts are transferred to you after final payment."
+          }
+        ]
+      },
+      "mobile-development": {
+        "metaTitle": "Flutter Mobile App Development | Berox",
+        "metaDescription": "Berox builds iOS and Android apps from a single Flutter codebase, with API integration and store-ready builds, for businesses in the Middle East and worldwide.",
+        "serviceType": "Mobile app development",
+        "h1": "iOS and Android apps from one Flutter codebase",
+        "lead": "We design and build polished mobile apps with Flutter, so you ship to iOS and Android together instead of paying for two separate builds. We connect the app to your backend, or build the backend with you.",
+        "deliverTitle": "Mobile projects we build",
+        "deliver": [
+          {
+            "title": "Flutter apps for iOS and Android",
+            "text": "One codebase that produces both apps, which usually means faster delivery and simpler maintenance."
+          },
+          {
+            "title": "Store-ready builds",
+            "text": "Builds prepared for submission to the App Store and Google Play, with guidance through the process."
+          },
+          {
+            "title": "API and backend integration",
+            "text": "We connect the app to your existing backend or build the APIs it needs."
+          },
+          {
+            "title": "Accounts and notifications",
+            "text": "Sign-in, push notifications and in-app flows where the product needs them."
+          },
+          {
+            "title": "Arabic and right-to-left support",
+            "text": "Arabic and right-to-left layouts supported from the first design."
+          }
+        ],
+        "audienceTitle": "Built for teams that",
+        "audience": [
+          "Are building the first version of an app",
+          "Want to add a mobile app to an existing web product",
+          "Prefer one codebase for both platforms"
+        ],
+        "processTitle": "From idea to the app stores",
+        "process": [
+          {
+            "title": "Discover",
+            "text": "We agree the core features, platforms and scope in a free intro call, then send a written proposal."
+          },
+          {
+            "title": "Design",
+            "text": "You approve the screens and user flow before development starts."
+          },
+          {
+            "title": "Build",
+            "text": "We develop in Flutter and show working builds on real devices as we go."
+          },
+          {
+            "title": "Launch and support",
+            "text": "We test, prepare the store submission, hand everything over and stay available for updates."
+          }
+        ],
+        "techTitle": "Technology we use",
+        "tech": [
+          "Flutter",
+          "Dart",
+          "Firebase",
+          "Node.js",
+          "REST APIs"
+        ],
+        "faq": [
+          {
+            "q": "Why Flutter?",
+            "a": "One codebase produces both the iOS and the Android app, which usually means faster delivery and one codebase to maintain. It suits most business apps."
+          },
+          {
+            "q": "Do you publish the app to the stores?",
+            "a": "We prepare store-ready builds and guide you through the submission. The store accounts belong to you."
+          },
+          {
+            "q": "Can you build the backend too?",
+            "a": "Yes. We build APIs and backends with Node.js, or connect the app to the one you already have."
+          },
+          {
+            "q": "Does the app support Arabic?",
+            "a": "Yes. Arabic and right-to-left layouts are supported, and we design for them from the start."
+          }
+        ]
+      },
+      "design-branding": {
+        "metaTitle": "UI/UX Design and Branding | Berox",
+        "metaDescription": "Berox designs interfaces, product experiences and visual identities that look credible and are easy to use.",
+        "serviceType": "UI/UX design and branding",
+        "h1": "Design that looks credible and is easy to use",
+        "lead": "We design interfaces and visual identities for websites, apps and software products. You approve the design before development starts, and because the same team builds it, the final product stays close to what you approved.",
+        "deliverTitle": "Design work we do",
+        "deliver": [
+          {
+            "title": "UI/UX and product design",
+            "text": "Wireframes, user flows and screens that make the product easy to understand and use."
+          },
+          {
+            "title": "Visual identity and logo",
+            "text": "A logo, colors and typography that make your business look consistent and trustworthy."
+          },
+          {
+            "title": "Design systems",
+            "text": "Reusable components and rules, so every new page or screen stays consistent."
+          },
+          {
+            "title": "Redesigns",
+            "text": "We review what you have, agree what to change and design the new version for your approval."
+          },
+          {
+            "title": "Right-to-left design",
+            "text": "Right-to-left layouts designed with the same care as left-to-right ones."
+          }
+        ],
+        "audienceTitle": "Built for teams that",
+        "audience": [
+          "Need a brand and a first website",
+          "Have a product with an outdated or confusing interface",
+          "Want a consistent design system"
+        ],
+        "processTitle": "How a design project runs",
+        "process": [
+          {
+            "title": "Discover",
+            "text": "We learn about your users, goals and competitors in a free intro call and agree the scope."
+          },
+          {
+            "title": "Explore",
+            "text": "Wireframes and user flows show how the product will work before we style it."
+          },
+          {
+            "title": "Design",
+            "text": "We create the visual design in your branding, and you review and approve it."
+          },
+          {
+            "title": "Hand over",
+            "text": "You receive the design files, and we can build the design ourselves if you want."
+          }
+        ],
+        "techTitle": "Tools we use",
+        "tech": [
+          "Figma",
+          "Design systems",
+          "Tailwind CSS",
+          "Framer Motion"
+        ],
+        "faq": [
+          {
+            "q": "Do I get the source design files?",
+            "a": "Yes. Design files are handed over with the project after final payment."
+          },
+          {
+            "q": "Can you design in Arabic?",
+            "a": "Yes. We design right-to-left interfaces and Arabic-first layouts."
+          },
+          {
+            "q": "Can you redesign an existing product?",
+            "a": "Yes. We review what you have, agree what to change and design the new version for your approval."
+          },
+          {
+            "q": "Do you also build what you design?",
+            "a": "Yes. Design and development are handled by the same team, which keeps the final product close to the approved design."
+          }
+        ]
+      },
+      "software-saas": {
+        "metaTitle": "Custom Software and SaaS Development | Berox",
+        "metaDescription": "Berox builds custom business systems, dashboards, APIs and SaaS products with Next.js, NestJS and PostgreSQL for companies in the Middle East and worldwide.",
+        "serviceType": "Custom software and SaaS development",
+        "h1": "Custom software and SaaS products built for real workloads",
+        "lead": "We build the systems behind a business: admin panels, dashboards, booking and management tools, APIs and complete SaaS products. We start from your workflow, so the software fits the way your team actually works.",
+        "deliverTitle": "Software we build",
+        "deliver": [
+          {
+            "title": "Dashboards and admin panels",
+            "text": "Clear views of your data and the controls your team needs to run daily operations."
+          },
+          {
+            "title": "Custom business systems",
+            "text": "Software built around your process instead of forcing your process into a generic tool."
+          },
+          {
+            "title": "APIs and integrations",
+            "text": "Connections between your systems and the other tools you rely on."
+          },
+          {
+            "title": "SaaS products",
+            "text": "Multi-user products with accounts, roles and the features needed to run a service for many customers."
+          },
+          {
+            "title": "Reliable data layer",
+            "text": "PostgreSQL and Redis where the product needs them, with deployment set up properly."
+          }
+        ],
+        "audienceTitle": "Built for teams that",
+        "audience": [
+          "Run operations on spreadsheets and messages",
+          "Are building a SaaS product",
+          "Need several tools to work together through APIs"
+        ],
+        "processTitle": "From workflow to working system",
+        "process": [
+          {
+            "title": "Discover",
+            "text": "We map your workflow and agree the scope in a free intro call, then send a written proposal."
+          },
+          {
+            "title": "Design",
+            "text": "You approve the screens and the data model before development starts."
+          },
+          {
+            "title": "Build",
+            "text": "We develop in short cycles with working demos, starting with the most valuable features."
+          },
+          {
+            "title": "Launch and support",
+            "text": "We test, deploy, hand everything over and stay available as the product grows."
+          }
+        ],
+        "techTitle": "Technology we use",
+        "tech": [
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "PostgreSQL",
+          "Redis",
+          "Docker"
+        ],
+        "faq": [
+          {
+            "q": "What is the difference between custom software and SaaS?",
+            "a": "Custom software is built for one company's workflow. A SaaS product is built to be offered to many customers, usually with accounts and subscriptions. We build both."
+          },
+          {
+            "q": "Can you integrate with the systems we already use?",
+            "a": "Yes, through APIs. We review what the other system offers before we agree the scope."
+          },
+          {
+            "q": "Can we start with a smaller first version?",
+            "a": "Yes, and we usually recommend it. A focused first version can launch sooner and grow based on real use."
+          },
+          {
+            "q": "Who owns the code?",
+            "a": "You do. Source code, designs and accounts are transferred to you after final payment."
+          }
+        ]
+      },
+      "ai-automation": {
+        "metaTitle": "AI Chatbots and Workflow Automation | Berox",
+        "metaDescription": "Berox builds AI chatbots, assistants and workflow automation for businesses in the Middle East and worldwide.",
+        "serviceType": "AI chatbots and workflow automation",
+        "h1": "AI assistants and automation that take repetitive work off your team",
+        "lead": "We build chatbots and AI assistants that answer customer questions and handle booking requests, plus automations that remove repetitive manual steps between your tools. Our AI booking assistant demo shows a chatbot with an admin dashboard.",
+        "deliverTitle": "AI and automation we build",
+        "deliver": [
+          {
+            "title": "Chatbots and assistants",
+            "text": "Website assistants that answer common questions and take booking requests."
+          },
+          {
+            "title": "AI integrations",
+            "text": "Large language model APIs connected to your information and your tools."
+          },
+          {
+            "title": "Workflow automation",
+            "text": "Automatic handling of repetitive steps such as notifications, data entry and reports."
+          },
+          {
+            "title": "Multilingual assistants",
+            "text": "Assistants that understand customers in more than one language, including Arabic, with right-to-left chat interfaces."
+          },
+          {
+            "title": "Admin dashboard",
+            "text": "A dashboard to review conversations and manage what the assistant knows."
+          }
+        ],
+        "audienceTitle": "Built for teams that",
+        "audience": [
+          "Answer the same customer questions every day",
+          "Spend hours copying data between tools",
+          "Want AI inside an existing product"
+        ],
+        "processTitle": "How an AI project runs",
+        "process": [
+          {
+            "title": "Discover",
+            "text": "We identify the questions and tasks worth automating in a free intro call and agree the scope."
+          },
+          {
+            "title": "Design",
+            "text": "We define what the assistant can answer and do, based on information you approve."
+          },
+          {
+            "title": "Build",
+            "text": "We build and test the assistant with real questions and show you working demos."
+          },
+          {
+            "title": "Launch and improve",
+            "text": "We deploy it, hand everything over and refine it based on real conversations."
+          }
+        ],
+        "techTitle": "Technology we use",
+        "tech": [
+          "LLM APIs",
+          "Python",
+          "FastAPI",
+          "Node.js",
+          "React",
+          "Next.js"
+        ],
+        "faq": [
+          {
+            "q": "Will the chatbot answer in Arabic?",
+            "a": "Yes. Our AI booking assistant demo understands Arabic, including Egyptian Arabic, with right-to-left support in the chat interface."
+          },
+          {
+            "q": "Can the AI make mistakes?",
+            "a": "Yes, like any AI system. We limit the assistant to information you approve, test it with real questions and give you a dashboard to review conversations."
+          },
+          {
+            "q": "Do you build automations without AI?",
+            "a": "Yes. Many repetitive tasks need simple rules and integrations, not AI, and we will tell you when that is the better choice."
+          },
+          {
+            "q": "What do you need from us?",
+            "a": "Your common questions, services and rules. Content you already have is enough to start."
+          }
+        ]
+      },
+      "support-growth": {
+        "metaTitle": "Website Maintenance and Technical Support | Berox",
+        "metaDescription": "Berox keeps websites and apps fast, secure and improving after launch: maintenance, performance optimization, deployment and technical consulting.",
+        "serviceType": "Website maintenance, optimization and technical consulting",
+        "h1": "Support that keeps what we build fast, secure and improving",
+        "lead": "Launch is the start. We keep websites, apps and systems updated and improving, and we advise on deployment, performance and what to build next.",
+        "deliverTitle": "Support we provide",
+        "deliver": [
+          {
+            "title": "Maintenance and updates",
+            "text": "Regular updates and fixes so your product stays secure and working."
+          },
+          {
+            "title": "Performance optimization",
+            "text": "Faster loading and smoother interactions, measured with tools such as Lighthouse."
+          },
+          {
+            "title": "Deployment",
+            "text": "Hosting and deployment set up properly, with the accounts in your name."
+          },
+          {
+            "title": "Technical consulting",
+            "text": "Clear advice on technology choices, priorities and next steps."
+          },
+          {
+            "title": "New features",
+            "text": "Improvements and new features as your product and your business grow."
+          }
+        ],
+        "audienceTitle": "Built for teams that",
+        "audience": [
+          "Have a website that nobody maintains",
+          "Are growing and need better performance",
+          "Want a technical partner they can ask"
+        ],
+        "processTitle": "How support works",
+        "process": [
+          {
+            "title": "Review",
+            "text": "We look at what you have today and agree what needs attention first."
+          },
+          {
+            "title": "Agree",
+            "text": "The scope and price are written down before work starts."
+          },
+          {
+            "title": "Improve",
+            "text": "We make the changes and report what was done."
+          },
+          {
+            "title": "Continue",
+            "text": "Support can continue monthly or by the hour, depending on what suits you."
+          }
+        ],
+        "techTitle": "Tools we use",
+        "tech": [
+          "Lighthouse",
+          "Git",
+          "Docker",
+          "Netlify",
+          "Vercel"
+        ],
+        "faq": [
+          {
+            "q": "What does maintenance include?",
+            "a": "Updates, fixes and checks agreed in advance. The exact scope is written into the proposal."
+          },
+          {
+            "q": "Can you speed up my slow website?",
+            "a": "We measure first with tools such as Lighthouse, then fix what is actually slow, such as images, scripts, fonts and rendering."
+          },
+          {
+            "q": "Can we work monthly or by the hour?",
+            "a": "Yes. For ongoing work we can agree an hourly or monthly arrangement."
+          },
+          {
+            "q": "How do we request a change after launch?",
+            "a": "Send a message through the contact page or WhatsApp. We agree the scope and price before we start."
+          }
+        ]
+      }
+    }
+  },
+  "About": {
+    "metaTitle": "About Berox | Software Agency",
+    "metaDescription": "Berox is an Egypt-based software agency founded in 2026 by Ahmed Alhossiny and Hesham Elshamy. We design, build and support websites, apps and software.",
+    "eyebrow": "About us",
+    "h1": "A software agency that keeps projects simple to follow",
+    "lead": "Berox is an Egypt-based software agency. We design, build and support websites, mobile apps, custom software and AI automation for businesses in the Middle East and worldwide.",
+    "storyTitle": "Who we are",
+    "story": [
+      "Berox was founded in 2026 by Ahmed Alhossiny and Hesham Elshamy. We work remotely, and one team handles design, development and support after launch.",
+      "Every project follows the same simple path: a free intro call, a written proposal with the scope, milestones and one total price, a design you approve before development, working demos along the way, and a handover of source code, designs and accounts."
+    ],
+    "principlesEyebrow": "How we work",
+    "principlesTitle": "What you can expect",
+    "principles": [
+      {
+        "title": "Clear scope and price",
+        "text": "Every project starts with a written proposal that lists the scope, the milestones and one total price."
+      },
+      {
+        "title": "You approve before we build",
+        "text": "Designs are signed off before any code is written, so there are fewer surprises."
+      },
+      {
+        "title": "Working demos along the way",
+        "text": "You see real progress in every cycle, with working demos instead of status reports."
+      }
+    ],
+    "foundersEyebrow": "The team",
+    "foundersTitle": "Founders",
+    "servicesEyebrow": "What we do",
+    "servicesTitle": "Our services",
+    "ctaTitle": "Have a project in mind?",
+    "ctaText": "Tell us what you need. After a free intro call you get a written proposal with the scope, milestones and one total price.",
+    "ctaButton": "Book a free call",
+    "ctaSecondary": "See our work",
+    "founderRoles": [
+      "Founder & CEO",
+      "Co-Founder"
+    ],
+    "founderNames": [
+      "Ahmed Alhossiny",
+      "Hesham Elshamy"
+    ]
+  },
+  "Extra": {
+    "about": "About",
+    "learnMore": "Learn more"
+  }
+}

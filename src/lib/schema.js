@@ -27,8 +27,8 @@ function pageUrl(locale, path) {
 
 function areaServed() {
   return [
-    { "@type": "Country", name: "Egypt" },
     { "@type": "Place", name: "Middle East" },
+    { "@type": "Place", name: "Worldwide" },
   ];
 }
 
@@ -227,4 +227,80 @@ export function caseStudySchema({ locale, slug, name, description, image, datePu
       extraNodes
     )
   );
+}
+
+export function breadcrumbNode(locale, items) {
+  const list = [];
+  for (let i = 0; i < items.length; i++) {
+    list.push({
+      "@type": "ListItem",
+      position: i + 1,
+      name: items[i].name,
+      item: pageUrl(locale, items[i].path),
+    });
+  }
+
+  return {
+    "@type": "BreadcrumbList",
+    "@id": pageUrl(locale, items[items.length - 1].path) + "#breadcrumb",
+    itemListElement: list,
+  };
+}
+
+export function servicePageSchema({
+  locale,
+  slug,
+  name,
+  serviceName,
+  serviceType,
+  description,
+  faq,
+  breadcrumb,
+} = {}) {
+  const url = pageUrl(locale, "/services/" + slug);
+  const nodes = [
+    {
+      "@type": "WebPage",
+      "@id": url + "#webpage",
+      url: url,
+      name: name,
+      description: description,
+      inLanguage: locale || "en",
+      isPartOf: { "@id": websiteId() },
+      about: { "@id": url + "#service" },
+      breadcrumb: { "@id": url + "#breadcrumb" },
+    },
+    {
+      "@type": "Service",
+      "@id": url + "#service",
+      url: url,
+      name: serviceName,
+      serviceType: serviceType,
+      description: description,
+      provider: { "@id": organizationId() },
+      areaServed: areaServed(),
+    },
+    breadcrumbNode(locale, breadcrumb),
+  ];
+
+  if (faq && faq.length > 0) {
+    const questions = [];
+    for (let i = 0; i < faq.length; i++) {
+      questions.push({
+        "@type": "Question",
+        name: faq[i].q,
+        acceptedAnswer: { "@type": "Answer", text: faq[i].a },
+      });
+    }
+    nodes.push({
+      "@type": "FAQPage",
+      "@id": url + "#faq",
+      url: url,
+      inLanguage: locale || "en",
+      isPartOf: { "@id": url + "#webpage" },
+      mainEntity: questions,
+    });
+  }
+
+  return graph(nodes);
 }
