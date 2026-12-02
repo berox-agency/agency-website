@@ -3,53 +3,45 @@
 import { useEffect } from "react";
 import { ScrollTrigger } from "@/lib/gsap";
 
-function pageHeight() {
-  return Math.max(
-    document.documentElement.scrollHeight,
-    document.body.scrollHeight,
-  );
-}
-
 export default function ScrollRefresh() {
   useEffect(function () {
-    let active = true;
-    let last = pageHeight();
+    if (window.__beroxFailsafe) {
+      window.clearTimeout(window.__beroxFailsafe);
+      window.__beroxFailsafe = null;
+    }
+
     let timer = null;
+    let lastHeight = document.documentElement.scrollHeight;
 
     function refresh() {
       timer = null;
 
-      if (!active) {
+      if (ScrollTrigger.isScrolling()) {
+        schedule();
         return;
       }
 
       ScrollTrigger.refresh();
-      last = pageHeight();
     }
 
     function schedule() {
-      if (!active) {
-        return;
-      }
-
       if (timer) {
         window.clearTimeout(timer);
       }
 
-      timer = window.setTimeout(refresh, 250);
+      timer = window.setTimeout(refresh, 300);
     }
 
-    function check() {
-      const height = pageHeight();
+    const observer = new ResizeObserver(function () {
+      const height = document.documentElement.scrollHeight;
 
-      if (height !== last) {
-        last = height;
+      if (Math.abs(height - lastHeight) > 2) {
+        lastHeight = height;
         schedule();
       }
-    }
+    });
 
-    const interval = window.setInterval(check, 300);
-
+    observer.observe(document.body);
     window.addEventListener("load", schedule);
 
     if (document.fonts && document.fonts.ready) {
@@ -57,8 +49,7 @@ export default function ScrollRefresh() {
     }
 
     return function () {
-      active = false;
-      window.clearInterval(interval);
+      observer.disconnect();
       window.removeEventListener("load", schedule);
 
       if (timer) {

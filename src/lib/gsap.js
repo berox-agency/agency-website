@@ -4,6 +4,8 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 const queue = [];
 let pumping = false;
 
@@ -30,11 +32,6 @@ function enqueue(job) {
   }
 }
 
-/*
-  Same as useGSAP, but the setup runs after the first frame, one component per
-  task. Use it only for animations that start below the fold, so they do not
-  pile up with the hero's setup in a single long task.
-*/
 function useDeferredGSAP(callback, config) {
   return useGSAP(function (context, contextSafe) {
     let cancelled = false;

@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import WorkFilterGrid from "@/components/WorkFilterGrid";
 import { ArrowIcon } from "@/components/WorkParts";
 import JsonLd from "@/components/JsonLd";
-import { pageSchema, projectListNode } from "@/lib/schema";
+import { pageSchema, projectListNode, breadcrumbNode } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
@@ -59,11 +59,15 @@ export default async function WorkPage({ params }) {
           locale: locale,
           path: "/work",
           type: "CollectionPage",
-          title: t("page.metaTitle"),
+          name: t("page.metaTitle"),
           description: t("page.metaDescription"),
-          homeName: n("home"),
-          crumbs: [{ name: n("work"), path: "/work" }],
-          extraNodes: [projectListNode(locale, workItems)],
+          extraNodes: [
+            breadcrumbNode(locale, [
+              { name: n("home"), path: "/" },
+              { name: n("work"), path: "/work" },
+            ]),
+            projectListNode(locale, workItems),
+          ],
         })}
       />
       <Navbar {...chrome.navbar} />
@@ -71,7 +75,7 @@ export default async function WorkPage({ params }) {
         <section className="relative isolate overflow-hidden pb-14 pt-32 md:pb-20 md:pt-44">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-0 -z-10 h-80 w-160 max-w-full -translate-x-1/2 rounded-full bg-primary/10 blur-3xl md:h-112"
+            className="pointer-events-none absolute left-1/2 top-0 -z-10 h-112 w-224 max-w-full -translate-x-1/2 md:h-144 bg-[radial-gradient(closest-side,rgb(var(--primary-rgb)/0.13)_0%,rgb(var(--primary-rgb)/0.06)_45%,rgb(var(--primary-rgb)/0)_100%)]"
           ></span>
 
           <div className="mx-auto max-w-site px-6 md:px-10">

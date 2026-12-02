@@ -10,6 +10,7 @@
   --accent: #7CF5C8;
   --content: #E6F4EE;
   --muted: #8DAA9E;
+  --field: #527A69;
   --danger: #FF8A8A;
   --numeral: #576F65;
   --dot: #23463A;
@@ -28,6 +29,7 @@
   --accent: #12B886;
   --content: #0C1F18;
   --muted: #5A7467;
+  --field: #74907F;
   --danger: #C42B2B;
   --numeral: #85988F;
   --dot: #C3D6CB;
@@ -40,6 +42,7 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-field: var(--field);
   --color-primary: var(--primary);
   --color-onprimary: var(--on-primary);
   --color-accent: var(--accent);
@@ -69,11 +72,11 @@ html[lang="ar"] body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-hide {
+  .js:not(.motion-failsafe) .motion-hide {
     visibility: hidden;
   }
 
-  .motion-soft {
+  .js:not(.motion-failsafe) .motion-soft {
     opacity: 0;
   }
 }
@@ -82,8 +85,6 @@ html[lang="ar"] body {
 .theme-transition * {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease !important;
 }
-
-/* ---- Hero: dotted background mask (dims the dots behind the text) ---- */
 .dots-mask {
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 46%,
       rgb(0 0 0 / 0.45) 0%,
@@ -92,8 +93,6 @@ html[lang="ar"] body {
       rgb(0 0 0 / 0.45) 0%,
       #000 100%);
 }
-
-/* ---- Services marquee ---- */
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -242,8 +241,6 @@ html[lang="ar"] body {
     animation: none;
     opacity: 0;
   }
-
-  /* only pause on hover where a real hover exists (a tap leaves :hover stuck on phones) */
   @media (hover: hover) {
     .cta-attention:hover {
       animation: none;
@@ -375,4 +372,18 @@ html[lang="ar"] body {
 
 html[data-skip-preloader] .preloader {
   display: none;
+}
+
+@supports not (height: 100svh) {
+  .h-svh {
+    height: 100vh;
+  }
+
+  .min-h-svh {
+    min-height: 100vh;
+  }
+
+  .h-dvh {
+    height: 100vh;
+  }
 }

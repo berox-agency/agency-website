@@ -1,11 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getChrome } from "@/lib/chrome";
-import { siteConfig } from "@/config/site";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
-import { pageSchema } from "@/lib/schema";
+import { pageSchema, breadcrumbNode } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
@@ -34,10 +33,14 @@ export default async function ContactPage({ params }) {
           locale: locale,
           path: "/contact",
           type: "ContactPage",
-          title: c("metaTitle"),
+          name: c("metaTitle"),
           description: c("metaDescription"),
-          homeName: n("home"),
-          crumbs: [{ name: n("contact"), path: "/contact" }],
+          extraNodes: [
+            breadcrumbNode(locale, [
+              { name: n("home"), path: "/" },
+              { name: n("contact"), path: "/contact" },
+            ]),
+          ],
         })}
       />
       <Navbar {...chrome.navbar} />
@@ -52,11 +55,7 @@ export default async function ContactPage({ params }) {
             tabsLabel={c("tabsLabel")}
             modes={c.raw("modes")}
             ui={c.raw("ui")}
-            delivery={{
-              type: "whatsapp",
-              number: siteConfig.whatsapp,
-              messages: c.raw("whatsapp"),
-            }}
+            delivery={{ type: "api", url: "/api/contact" }}
           />
         </div>
       </main>

@@ -227,9 +227,9 @@ export function ProjectCard({ project, liveText }) {
           {project.badge}
         </span>
         <p className={LABEL}>{project.category}</p>
-        <h3 className="text-2xl font-semibold tracking-tight rtl:tracking-normal">
+        <h2 className="text-2xl font-semibold tracking-tight rtl:tracking-normal">
           {project.name}
-        </h3>
+        </h2>
         <p className="text-pretty leading-relaxed text-muted">
           {project.summary}
         </p>

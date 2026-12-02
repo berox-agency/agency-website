@@ -5,7 +5,6 @@ import Hero from "@/components/Hero";
 import ServicesSticky from "@/components/ServicesSticky";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import Footer from "@/components/Footer";
-import { siteConfig } from "@/config/site";
 import { techStack } from "@/config/tech-stack";
 import WhyBerox from "@/components/WhyBerox";
 import Faq from "@/components/Faq";
@@ -15,6 +14,7 @@ import { getWorkConfig } from "@/config/work";
 import JsonLd from "@/components/JsonLd";
 import { homeSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { getChrome } from "@/lib/chrome";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -33,7 +33,6 @@ export default async function HomePage({ params }) {
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const n = await getTranslations("Nav");
-  const f = await getTranslations("Footer");
   const s = await getTranslations("Services");
   const p = await getTranslations("Process");
   const w = await getTranslations("WhyBerox");
@@ -46,43 +45,9 @@ export default async function HomePage({ params }) {
   const workHref = base + "/work";
   const contactHref = base + "/contact";
 
-  const serviceLinks = [];
-  for (let i = 0; i < servicePages.length; i++) {
-    serviceLinks.push({
-      label: n("service" + servicePages[i].index + "Title"),
-      description: n("service" + servicePages[i].index + "Text"),
-      href: base + "/services/" + servicePages[i].slug,
-    });
-  }
-
-  const links = [
-    { label: n("services"), href: "#services", children: serviceLinks },
-    { label: n("work"), href: workHref },
-    { label: x("about"), href: base + "/about" },
-    { label: n("contact"), href: contactHref },
-  ];
-
-  const footerLinks = [
-    { label: n("home"), href: "/" },
-    { label: n("services"), href: "#services" },
-    { label: n("work"), href: "/work" },
-    { label: x("about"), href: "/about" },
-    { label: n("contact"), href: "/contact" },
-    { label: f("privacy"), href: "/privacy" },
-  ];
-
-  const contacts = [
-    {
-      label: f("email"),
-      value: siteConfig.email,
-      href: "mailto:" + siteConfig.email,
-    },
-    {
-      label: f("phone"),
-      value: siteConfig.phone,
-      href: "tel:" + siteConfig.phone.split(" ").join(""),
-    },
-  ];
+  const chrome = await getChrome("/" + locale);
+  chrome.navbar.links[0].href = "#services";
+  chrome.footer.links[1].href = "#services";
 
   const services = [
     n("service1Title"),
@@ -135,17 +100,11 @@ export default async function HomePage({ params }) {
       <JsonLd
         data={homeSchema({
           locale: locale,
-          title: meta("title"),
+          name: meta("title"),
           description: meta("description"),
-          serviceItems: s.raw("items"),
         })}
       />
-      <Navbar
-        links={links}
-        cta={{ label: n("cta"), href: contactHref }}
-        menuLabel={n("menu")}
-        closeLabel={n("close")}
-      />
+      <Navbar {...chrome.navbar} />
       <main>
         <Hero
           eyebrow={t("eyebrow")}
@@ -202,22 +161,7 @@ export default async function HomePage({ params }) {
           }}
         />
       </main>
-      <Footer
-        heading={f("heading")}
-        cta={{
-          label: f("cta"),
-          href: "https://wa.me/" + siteConfig.whatsapp,
-          target: "_blank",
-          rel: "noopener noreferrer",
-        }}
-        links={footerLinks}
-        socials={siteConfig.socials}
-        contacts={contacts}
-        copyright={f("rights")}
-        year={new Date().getFullYear()}
-        backToTopLabel={f("backToTop")}
-        navLabel={f("navLabel")}
-      />
+      <Footer {...chrome.footer} />
     </>
   );
 }

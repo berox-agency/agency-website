@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { gsap, useGSAP } from "@/lib/gsap";
 import Logo from "@/components/Logo";
@@ -8,6 +9,7 @@ import SlotLink from "@/components/SlotLink";
 import ThemeToggle from "@/components/ThemeToggle";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import MagneticButton from "@/components/MagneticButton";
+import AppLink from "@/components/AppLink";
 
 function motionAllowed() {
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,11 +22,13 @@ const mobileBarClass =
   "h-px w-0 shrink-0 bg-primary transition-[width,margin] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:me-4 group-hover:w-10 group-active:me-4 group-active:w-10";
 
 export default function Navbar({ links, cta, menuLabel, closeLabel }) {
+  const t = useTranslations("Nav");
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const navRef = useRef(null);
   const barBgRef = useRef(null);
   const overlayRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const servicesRef = useRef(null);
   const triggerRef = useRef(null);
   const panelRef = useRef(null);
@@ -192,6 +196,21 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
 
       document.body.style.overflow = "hidden";
 
+      const toggleButton = menuButtonRef.current;
+      const inert = document.querySelectorAll("main, footer");
+
+      for (let i = 0; i < inert.length; i++) {
+        inert[i].setAttribute("inert", "");
+      }
+
+      const first = overlayRef.current
+        ? overlayRef.current.querySelector("[data-menu-item]")
+        : null;
+
+      if (first) {
+        first.focus({ preventScroll: true });
+      }
+
       function onKey(event) {
         if (event.key === "Escape") {
           setOpen(false);
@@ -203,6 +222,14 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
       return function () {
         document.body.style.overflow = "";
         window.removeEventListener("keydown", onKey);
+
+        for (let i = 0; i < inert.length; i++) {
+          inert[i].removeAttribute("inert");
+        }
+
+        if (toggleButton) {
+          toggleButton.focus({ preventScroll: true });
+        }
       };
     },
     [open],
@@ -296,7 +323,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
         const child = link.children[j];
 
         serviceItems.push(
-          <a
+          <AppLink
             key={child.label}
             data-service-item
             href={child.href}
@@ -325,7 +352,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
               <path d="M7 17L17 7" />
               <path d="M8 7h9v9" />
             </svg>
-          </a>,
+          </AppLink>,
         );
       }
 
@@ -352,7 +379,9 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
         >
           <SlotLink
             href={link.href}
-            triggerRef={triggerRef}
+            onNode={function (node) {
+              triggerRef.current = node;
+            }}
             active={servicesOpen}
             onClick={closeServices}
           >
@@ -390,7 +419,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
               ref={panelRef}
               className="pointer-events-auto invisible pt-2 opacity-0"
             >
-              <div className="rounded-card border border-line bg-canvas/75 p-2 shadow-2xl shadow-black/25 backdrop-blur-xl">
+              <div className="rounded-card border border-line bg-canvas/95 p-2 shadow-2xl shadow-black/25 backdrop-blur-xl">
                 <div className="grid grid-cols-2 gap-1.5">{serviceItems}</div>
               </div>
             </div>
@@ -407,7 +436,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
 
     mobileLinks.push(
       <div key={link.label} className="overflow-hidden">
-        <a
+        <AppLink
           data-menu-item
           href={link.href}
           onClick={closeMenu}
@@ -415,7 +444,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
         >
           <span aria-hidden="true" className={mobileBarClass}></span>
           <span>{link.label}</span>
-        </a>
+        </AppLink>
       </div>,
     );
   }
@@ -428,7 +457,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
           aria-hidden="true"
           data-scrolled="false"
           data-menu={open ? "open" : "closed"}
-          className="pointer-events-none absolute inset-0 border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[menu=closed]:data-[scrolled=true]:border-line data-[menu=closed]:data-[scrolled=true]:bg-canvas/70 data-[menu=closed]:data-[scrolled=true]:backdrop-blur-xl data-[menu=closed]:data-[scrolled=true]:backdrop-saturate-150"
+          className="pointer-events-none absolute inset-0 border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[menu=closed]:data-[scrolled=true]:border-line data-[menu=closed]:data-[scrolled=true]:bg-canvas/90 data-[menu=closed]:data-[scrolled=true]:backdrop-blur-xl data-[menu=closed]:data-[scrolled=true]:backdrop-saturate-150"
         ></div>
 
         <div className="relative mx-auto flex h-20 max-w-site items-center px-6 md:px-10">
@@ -439,7 +468,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
           </div>
 
           <nav
-            aria-label="Primary"
+            aria-label={t("primaryLabel")}
             className="relative hidden items-center gap-10 lg:flex"
           >
             {desktopLinks}
@@ -455,6 +484,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
 
           <div className="flex flex-1 items-center justify-end lg:hidden">
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={toggleMenu}
               aria-expanded={open}
@@ -486,7 +516,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
           className="fixed inset-x-0 top-0 z-40 flex h-dvh touch-none flex-col overflow-hidden overscroll-contain bg-canvas px-6 pb-6 pt-24 lg:hidden [@media(max-height:480px)]:flex-row [@media(max-height:480px)]:gap-10 [@media(max-height:480px)]:pt-20"
         >
           <nav
-            aria-label="Mobile"
+            aria-label={t("mobileLabel")}
             className="flex min-h-0 flex-1 flex-col justify-evenly"
           >
             {mobileLinks}

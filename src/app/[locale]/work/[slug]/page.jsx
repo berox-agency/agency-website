@@ -55,6 +55,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
   const t = await getTranslations({ locale: locale, namespace: "Work" });
+  const meta = await getTranslations({ locale: locale, namespace: "Metadata" });
   const project = findProject(t.raw("projects"), slug);
   const config = getWorkConfig(slug);
 
@@ -65,17 +66,8 @@ export async function generateMetadata({ params }) {
   return buildMetadata({
     locale: locale,
     path: "/work/" + slug,
-    title: project.name + " | " + t("ui.caseStudy") + " | Berox",
-    description: shortDescription(project.summary, 160),
-    images: [
-      {
-        url: "/og/work-" + slug + ".png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: project.imageAlt,
-      },
-    ],
+    title: project.name + " | " + t("ui.caseStudy") + " | " + meta("brandName"),
+    description: project.metaDescription || shortDescription(project.summary, 160),
   });
 }
 
@@ -159,7 +151,7 @@ export default async function CaseStudyPage({ params }) {
         key={storyItems[i].label}
         className="motion-hide grid gap-3 border-t border-line py-8 md:grid-cols-[1fr_2fr] md:gap-10"
       >
-        <h3 className={LABEL}>{storyItems[i].label}</h3>
+        <h2 className={LABEL}>{storyItems[i].label}</h2>
         <p className="text-pretty text-lg leading-relaxed md:text-xl">
           {storyItems[i].text}
         </p>
@@ -295,7 +287,7 @@ export default async function CaseStudyPage({ params }) {
           slug: slug,
           name: project.name + " | " + t("ui.caseStudy"),
           description: project.summary,
-          image: siteConfig.url + "/og/work-" + slug + ".png",
+          image: siteConfig.url + "/og/brand.png",
           extraNodes: [
             breadcrumbNode(locale, [
               { name: n("home"), path: "/" },
@@ -453,6 +445,7 @@ export default async function CaseStudyPage({ params }) {
                     <div className="motion-hide mx-auto w-[min(100%,17rem)]">
                       <PhoneFrame>
                         <video
+                          aria-label={project.videoTitle}
                           className="absolute inset-0 h-full w-full object-cover object-top"
                           src={config.video}
                           poster={config.poster}
@@ -468,6 +461,7 @@ export default async function CaseStudyPage({ params }) {
                     <div className="motion-hide mx-auto max-w-4xl">
                       <BrowserFrame url={config.liveLabel}>
                         <video
+                          aria-label={project.videoTitle}
                           className="absolute inset-0 h-full w-full object-cover object-top"
                           src={config.video}
                           poster={config.poster}

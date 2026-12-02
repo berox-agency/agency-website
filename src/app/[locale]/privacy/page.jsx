@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import MagneticButton from "@/components/MagneticButton";
 import { siteConfig } from "@/config/site";
 import JsonLd from "@/components/JsonLd";
-import { pageSchema } from "@/lib/schema";
+import { pageSchema, breadcrumbNode } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
@@ -113,15 +113,20 @@ export default async function PrivacyPage({ params }) {
           locale: locale,
           path: "/privacy",
           type: "WebPage",
-          title: t("metaTitle"),
+          name: t("metaTitle"),
           description: t("metaDescription"),
-          homeName: n("home"),
-          crumbs: [{ name: f("privacy"), path: "/privacy" }],
+          extraNodes: [
+            breadcrumbNode(locale, [
+              { name: n("home"), path: "/" },
+              { name: f("privacy"), path: "/privacy" },
+            ]),
+          ],
         })}
       />
       <SiteChrome locale={locale}>
         <div className="mx-auto max-w-site px-6 pb-24 pt-32 md:px-10 md:pb-32 md:pt-40">
           <SectionHeading
+            as="h1"
             eyebrow={t("eyebrow")}
             title={t("title")}
             text={t("intro")}

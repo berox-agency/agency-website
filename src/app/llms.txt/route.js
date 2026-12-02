@@ -1,6 +1,8 @@
 import { siteConfig } from "@/config/site";
 import { buildLlmsTxt } from "@/lib/llms";
 
+export const dynamic = "force-static";
+
 export function GET() {
   const headers = {
     "Content-Type": "text/plain; charset=utf-8",

@@ -24,9 +24,13 @@ const LABEL =
 const CARD = "motion-soft rounded-2xl border border-line bg-surface p-6";
 
 export function generateStaticParams() {
-  return routing.locales.map(function (locale) {
-    return { locale: locale };
-  });
+  const params = [];
+
+  for (let i = 0; i < routing.locales.length; i++) {
+    params.push({ locale: routing.locales[i] });
+  }
+
+  return params;
 }
 
 export async function generateMetadata({ params }) {

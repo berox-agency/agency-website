@@ -9,7 +9,6 @@ export default function Logo({ className = "h-8" }) {
         width={673}
         height={128}
         sizes="(min-width: 768px) 252px, 190px"
-        priority
         className="h-full w-auto [:root[data-theme=light]_&]:hidden"
       />
       <Image
@@ -18,7 +17,6 @@ export default function Logo({ className = "h-8" }) {
         width={673}
         height={128}
         sizes="(min-width: 768px) 252px, 190px"
-        priority
         className="hidden h-full w-auto [:root[data-theme=light]_&]:block"
       />
     </span>

@@ -3,85 +3,12 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 
-const pending = [];
-let listening = false;
-let intervalId = null;
-let queued = false;
-
-function runPending() {
-  const limit = window.innerHeight * 0.88;
-
-  for (let i = pending.length - 1; i >= 0; i--) {
-    const rect = pending[i].node.getBoundingClientRect();
-
-    if (rect.top < limit) {
-      const entry = pending[i];
-      pending.splice(i, 1);
-      entry.play();
-    }
-  }
-
-  if (pending.length === 0) {
-    stopListening();
-  }
-}
-
-function onScroll() {
-  if (queued) {
-    return;
-  }
-
-  queued = true;
-  window.requestAnimationFrame(function () {
-    queued = false;
-    runPending();
-  });
-}
-
-function startListening() {
-  if (listening) {
-    return;
-  }
-
-  listening = true;
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  window.addEventListener("load", onScroll);
-  intervalId = window.setInterval(runPending, 400);
-}
-
-function stopListening() {
-  if (!listening) {
-    return;
-  }
-
-  listening = false;
-  window.removeEventListener("scroll", onScroll);
-  window.removeEventListener("resize", onScroll);
-  window.removeEventListener("load", onScroll);
-  window.clearInterval(intervalId);
-  intervalId = null;
-}
-
-function removeEntry(entry) {
-  for (let i = 0; i < pending.length; i++) {
-    if (pending[i] === entry) {
-      pending.splice(i, 1);
-      break;
-    }
-  }
-
-  if (pending.length === 0) {
-    stopListening();
-  }
-}
-
 export default function Reveal({
   children,
   className = "",
   delay = 0,
   stagger = 0.1,
-  y = 32,
+  y = 20,
 }) {
   const rootRef = useRef(null);
 
@@ -99,45 +26,69 @@ export default function Reveal({
 
       const played = [];
 
-      const entry = {
-        node: root,
-        play: function () {
-          const found = root.querySelectorAll(".motion-hide, .motion-soft");
-          const items = [];
+      function play() {
+        const found = root.querySelectorAll(".motion-hide, .motion-soft");
+        const items = [];
 
-          for (let i = 0; i < found.length; i++) {
-            if (found[i].getAttribute("data-revealed") !== "1") {
-              found[i].setAttribute("data-revealed", "1");
-              items.push(found[i]);
-              played.push(found[i]);
+        for (let i = 0; i < found.length; i++) {
+          if (found[i].getAttribute("data-revealed") !== "1") {
+            found[i].setAttribute("data-revealed", "1");
+            items.push(found[i]);
+            played.push(found[i]);
+          }
+        }
+
+        if (items.length === 0) {
+          return;
+        }
+
+        const each =
+          items.length > 1 ? Math.min(stagger, 0.7 / (items.length - 1)) : 0;
+
+        gsap.fromTo(
+          items,
+          { y: y, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 1,
+            delay: delay,
+            ease: "power2.out",
+            stagger: each,
+            force3D: true,
+            overwrite: "auto",
+            clearProps: "transform",
+          },
+        );
+      }
+
+      if (!("IntersectionObserver" in window)) {
+        play();
+
+        return function () {
+          if (played.length > 0) {
+            gsap.killTweensOf(played);
+          }
+        };
+      }
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting || entries[i].boundingClientRect.top < 0) {
+              observer.disconnect();
+              play();
+              return;
             }
           }
-
-          if (items.length === 0) {
-            return;
-          }
-
-          gsap.fromTo(
-            items,
-            { y: y, autoAlpha: 0 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.9,
-              delay: delay,
-              ease: "power3.out",
-              stagger: stagger,
-            },
-          );
         },
-      };
+        { rootMargin: "0px 0px -12% 0px" },
+      );
 
-      pending.push(entry);
-      startListening();
-      onScroll();
+      observer.observe(root);
 
       return function () {
-        removeEntry(entry);
+        observer.disconnect();
 
         if (played.length > 0) {
           gsap.killTweensOf(played);

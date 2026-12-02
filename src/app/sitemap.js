@@ -5,10 +5,10 @@ import { servicePages } from "@/config/services";
 
 export default function sitemap() {
   const pages = [
-    { path: "", priority: 1, frequency: "monthly" },
-    { path: "/work", priority: 0.8, frequency: "monthly" },
-    { path: "/about", priority: 0.7, frequency: "yearly" },
-    { path: "/contact", priority: 0.7, frequency: "yearly" },
+    { path: "", priority: 1, frequency: "monthly", updated: "2026-11-29" },
+    { path: "/work", priority: 0.8, frequency: "monthly", updated: "2026-11-29" },
+    { path: "/about", priority: 0.7, frequency: "yearly", updated: "2026-11-29" },
+    { path: "/contact", priority: 0.7, frequency: "yearly", updated: "2026-11-29" },
   ];
 
   for (let i = 0; i < servicePages.length; i++) {
@@ -16,6 +16,7 @@ export default function sitemap() {
       path: "/services/" + servicePages[i].slug,
       priority: 0.9,
       frequency: "monthly",
+      updated: "2026-11-29",
     });
   }
 
@@ -24,10 +25,16 @@ export default function sitemap() {
       path: "/work/" + workProjects[i].slug,
       priority: 0.6,
       frequency: "monthly",
+      updated: "2026-11-29",
     });
   }
 
-  pages.push({ path: "/privacy", priority: 0.3, frequency: "yearly" });
+  pages.push({
+    path: "/privacy",
+    priority: 0.3,
+    frequency: "yearly",
+    updated: "2026-12-01",
+  });
 
   const entries = [];
 
@@ -47,7 +54,7 @@ export default function sitemap() {
 
       entries.push({
         url: siteConfig.url + "/" + locale + pages[p].path,
-        lastModified: siteConfig.lastModified,
+        lastModified: new Date(pages[p].updated),
         changeFrequency: pages[p].frequency,
         priority: pages[p].priority,
         alternates: { languages: languages },

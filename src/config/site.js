@@ -12,19 +12,21 @@ function getSiteUrl() {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return cleanUrl(process.env.NEXT_PUBLIC_SITE_URL);
   }
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return "https://" + cleanUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL);
-  }
   return PLACEHOLDER_URL;
 }
 
 const url = getSiteUrl();
 
+const isProductionDeploy =
+  !process.env.CONTEXT || process.env.CONTEXT === "production";
+
 export const siteConfig = {
   name: "Berox",
   url: url,
-  indexable: process.env.ALLOW_INDEXING === "true" && url !== PLACEHOLDER_URL,
-  lastModified: new Date("2026-11-29"),
+  indexable:
+    process.env.ALLOW_INDEXING === "true" &&
+    isProductionDeploy &&
+    url !== PLACEHOLDER_URL,
   email: "beroxagency@gmail.com",
   phone: "+20 101 805 2927",
   whatsapp: "201018052927",

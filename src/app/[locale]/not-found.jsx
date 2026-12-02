@@ -3,6 +3,16 @@ import SiteChrome from "@/components/SiteChrome";
 import Reveal from "@/components/Reveal";
 import MagneticButton from "@/components/MagneticButton";
 
+export async function generateMetadata() {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale: locale, namespace: "NotFound" });
+
+  return {
+    title: t("title"),
+    robots: { index: false, follow: false },
+  };
+}
+
 export default async function NotFound() {
   const locale = await getLocale();
   const t = await getTranslations({ locale: locale, namespace: "NotFound" });
@@ -13,7 +23,7 @@ export default async function NotFound() {
       <section className="relative isolate grid min-h-svh place-items-center overflow-hidden px-6 py-24 md:px-10">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl md:h-[38rem] md:w-[38rem]"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-144 w-144 -translate-x-1/2 -translate-y-1/2 md:h-208 md:w-208 bg-[radial-gradient(closest-side,rgb(var(--primary-rgb)/0.13)_0%,rgb(var(--primary-rgb)/0.06)_45%,rgb(var(--primary-rgb)/0)_100%)]"
         ></span>
 
         <Reveal className="mx-auto flex w-full max-w-site flex-col items-center text-center">

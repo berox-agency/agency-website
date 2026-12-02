@@ -35,7 +35,7 @@ function contactLines() {
     lines.push("- " + links[i].name + ": " + links[i].href);
   }
 
-  lines.push("- Location: Egypt (remote work worldwide)");
+  lines.push("- Location: Egypt-based, working remotely worldwide");
   return lines;
 }
 

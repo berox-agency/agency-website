@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Software Agency | Web and Mobile Apps | Berox",
-    "description": "Egypt-based software agency building websites, web apps and Flutter mobile apps for businesses in the Middle East and worldwide."
+    "description": "Egypt-based software agency building websites, web apps and Flutter mobile apps for businesses in the Middle East and worldwide.",
+    "brandName": "Berox"
   },
   "Theme": {
     "label": "Change color theme"
@@ -16,6 +17,8 @@
     "menu": "Open menu",
     "close": "Close menu",
     "language": "Switch language",
+    "primaryLabel": "Primary",
+    "mobileLabel": "Mobile",
     "service1Title": "Web Development",
     "service1Text": "Websites, e-commerce, web applications",
     "service2Title": "Mobile Development",
@@ -421,7 +424,7 @@
     "text": "Share a few details or book a free call. We reply within one business day.",
     "tabsLabel": "Choose how to get in touch",
     "metaTitle": "Contact | Berox",
-    "metaDescription": "Share a few details about your project or book a free call with Berox. We reply within one business day.",
+    "metaDescription": "Share a few details about your project or book a free intro call with Berox. We reply within one business day with clear next steps.",
     "whatsapp": {
       "greeting": "Hello Berox team,",
       "closing": "Thank you, I look forward to your reply.",
@@ -456,6 +459,7 @@
             {
               "name": "fullName",
               "type": "text",
+              "maxLength": 80,
               "label": "Full name",
               "placeholder": "Your full name",
               "required": true,
@@ -464,6 +468,7 @@
             {
               "name": "company",
               "type": "text",
+              "maxLength": 120,
               "label": "Company or brand name",
               "placeholder": "Your company or brand",
               "required": true,
@@ -472,6 +477,7 @@
             {
               "name": "phone",
               "type": "tel",
+              "maxLength": 30,
               "label": "Phone number",
               "placeholder": "+20 100 000 0000",
               "required": true,
@@ -480,6 +486,7 @@
             {
               "name": "email",
               "type": "email",
+              "maxLength": 120,
               "label": "Email",
               "placeholder": "name@company.com",
               "autoComplete": "email"
@@ -613,6 +620,7 @@
             {
               "name": "fullName",
               "type": "text",
+              "maxLength": 80,
               "label": "Full name",
               "placeholder": "Your full name",
               "required": true,
@@ -621,6 +629,7 @@
             {
               "name": "phone",
               "type": "tel",
+              "maxLength": 30,
               "label": "Phone number",
               "placeholder": "+20 100 000 0000",
               "required": true,
@@ -1259,6 +1268,11 @@
   "Loading": {
     "label": "Loading"
   },
+  "Error": {
+    "title": "Something went wrong",
+    "text": "Please try again. If it keeps happening, contact us.",
+    "retry": "Try again"
+  },
   "NotFound": {
     "code": "404",
     "eyebrow": "Page not found",
@@ -1269,12 +1283,12 @@
   },
   "Privacy": {
     "metaTitle": "Privacy policy | Berox",
-    "metaDescription": "How the Berox website collects, uses and protects your personal information.",
+    "metaDescription": "How the Berox website collects, uses and protects your personal information, including the contact form, cookies and local storage.",
     "eyebrow": "Legal",
     "title": "Privacy policy",
     "intro": "This policy explains what personal information the Berox website collects, how we use it, and the choices you have. We keep it short and plain on purpose.",
     "updatedLabel": "Last updated",
-    "updated": "November 8, 2026",
+    "updated": "December 1, 2026",
     "tocLabel": "On this page",
     "back": "Back to home",
     "contactTitle": "Contact us",
@@ -1323,11 +1337,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "This website does not keep a database of form submissions. When you submit the form, your device opens WhatsApp or your email app with your message already written. Nothing is sent until you press send there."
+            "text": "When you submit the contact form, the details you enter are sent over an encrypted connection to our server and forwarded to our business email inbox. We do not keep a database of form submissions."
           },
           {
             "type": "p",
-            "text": "From that point, WhatsApp or your email provider handles the message under its own privacy policy."
+            "text": "We use Resend, an email delivery service, to send that message. Our email provider then handles it under its own privacy policy."
           }
         ]
       },
@@ -1359,13 +1373,14 @@
           },
           {
             "type": "p",
-            "text": "It stores two small settings in your browser so the site works the way you expect:"
+            "text": "It stores three small settings in your browser so the site works the way you expect:"
           },
           {
             "type": "list",
             "items": [
               "Your language choice, kept in a cookie",
-              "Your light or dark theme, kept in your browser’s local storage"
+              "Your light or dark theme, kept in your browser’s local storage",
+    "A short-lived flag in your browser’s session storage that records whether the loading screen has already been shown"
             ]
           },
           {
@@ -1380,7 +1395,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "We share your information only with the services needed to run our business and answer you, such as WhatsApp, our email provider and our website hosting provider. We may also share it if the law requires us to."
+            "text": "We share your information only with the services needed to run our business and answer you, such as Resend (our email delivery service), our email provider and our website hosting provider. We may also share it if the law requires us to."
           },
           {
             "type": "p",

@@ -38,7 +38,6 @@ function Line({ children }) {
 
 export default function Hero({
   eyebrow,
-  eyebrowLocation,
   headlineStart,
   words,
   headlineEnd,
@@ -87,7 +86,7 @@ export default function Hero({
         );
         tl.from(
           actionsRef.current,
-          { autoAlpha: 0, y: 40, duration: 1, ease: "back.out(1.5)" },
+          { autoAlpha: 0, y: 24, duration: 1, ease: "power3.out" },
           ">-0.6",
         );
         tl.from(
@@ -122,10 +121,7 @@ export default function Hero({
             className="motion-hide mb-[clamp(0.75rem,3svh,2rem)] flex items-center justify-center gap-3 text-[clamp(1rem,2svh,1rem)] font-medium uppercase tracking-[0.2em] text-muted rtl:tracking-normal"
           >
             <span className="h-px w-8 bg-primary md:w-10"></span>
-            <span>
-              {eyebrow}
-              <span className="hidden sm:inline">{eyebrowLocation}</span>
-            </span>
+            <span>{eyebrow}</span>
             <span className="h-px w-8 bg-primary md:w-10"></span>
           </p>
 

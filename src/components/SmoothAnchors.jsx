@@ -4,13 +4,6 @@ import { useEffect } from "react";
 import { gsap } from "@/lib/gsap";
 import { loadScrollTo } from "@/lib/gsap-lazy";
 
-/*
-  Smooth scrolling for in-page links (href="#services" etc.), anywhere on the
-  page. Uses the GSAP ScrollToPlugin, which is downloaded after the page has
-  settled (or on the first click) instead of with the first load.
-  Respects the target's scroll-margin-top, so the section lands below the
-  fixed navbar, and does nothing when the visitor prefers reduced motion.
-*/
 export default function SmoothAnchors() {
   useEffect(function () {
     let warmTimer = null;
@@ -53,7 +46,15 @@ export default function SmoothAnchors() {
         return;
       }
 
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      let id = hash.slice(1);
+
+      try {
+        id = decodeURIComponent(id);
+      } catch (error) {
+        return;
+      }
+
+      const target = document.getElementById(id);
 
       if (!target) {
         return;
@@ -72,6 +73,13 @@ export default function SmoothAnchors() {
           duration: Math.min(Math.max(distance / 2200, 0.9), 2.4),
           ease: "power3.inOut",
           overwrite: "auto",
+          onComplete: function () {
+            if (!target.hasAttribute("tabindex")) {
+              target.setAttribute("tabindex", "-1");
+            }
+
+            target.focus({ preventScroll: true });
+          },
         });
       });
     }

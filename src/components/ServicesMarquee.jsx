@@ -1,5 +1,3 @@
-// Each half of the track repeats the list this many times, so one half is
-// always wider than the screen (needed for a seamless loop on big monitors).
 const REPEAT = 3;
 
 function Star() {
@@ -15,17 +13,6 @@ function Star() {
   );
 }
 
-/*
-  Infinite, seamless scroll bar of text items. Pure CSS animation (see
-  .marquee-* in globals.css): it flips direction in RTL, pauses on hover and
-  becomes a plain scrollable row when the visitor prefers reduced motion.
-
-  Props
-    items          array of strings
-    label          accessible name for the bar (e.g. "Our services")
-    secondsPerItem scroll speed: lower = faster (default 3.4)
-    className      extra classes for the outer element
-*/
 export default function ServicesMarquee({
   items,
   label,

@@ -1,10 +1,3 @@
-/*
-  Brand logos for the tech-stack marquee, as raw 24x24 SVG paths (from the
-  CC0 "simple-icons" set, so there is no extra dependency).
-
-  color: brand color, or null to follow the page text color (used for logos
-  that are black or white by design, so they stay visible in both themes).
-*/
 export const techIcons = {
   nextjs: {
     title: "Next.js",

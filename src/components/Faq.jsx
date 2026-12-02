@@ -99,22 +99,6 @@ function Item({ id, q, a, open, onToggle }) {
   );
 }
 
-/*
-  Reusable FAQ section: wrapped category tabs, a two-column accordion
-  (one column on mobile), a "Contact us" banner and FAQPage structured data.
-
-  Props
-    id          anchor id (default "faq")
-    eyebrow     small label above the title
-    title       section title
-    text        short intro under the title
-    allLabel    label of the first tab. It is built automatically and shows
-                the first question of every category tab
-    tabsLabel   accessible name of the tab list
-    tabs        [{ id, label, items: [{ q, a }] }]
-    banner      { title, text, cta: { label, href } }  (optional)
-    schema      add FAQPage JSON-LD for SEO (default true)
-*/
 export default function Faq({
   id = "faq",
   eyebrow,
@@ -134,12 +118,16 @@ export default function Faq({
   const [active, setActive] = useState("all");
   const [openMap, setOpenMap] = useState({});
 
+  const allItems = [];
+
+  for (let i = 0; i < tabs.length; i++) {
+    allItems.push(tabs[i].items[0]);
+  }
+
   const allTab = {
     id: "all",
     label: allLabel,
-    items: tabs.map(function (tab) {
-      return tab.items[0];
-    }),
+    items: allItems,
   };
   const allTabs = [allTab].concat(tabs);
 
@@ -216,10 +204,13 @@ export default function Faq({
     tabRefs.current[next].focus();
   }
 
-  const tabButtons = allTabs.map(function (tab, index) {
+  const tabButtons = [];
+
+  for (let index = 0; index < allTabs.length; index++) {
+    const tab = allTabs[index];
     const selected = tab.id === active;
 
-    return (
+    tabButtons.push(
       <button
         key={tab.id}
         ref={function (node) {
@@ -245,17 +236,49 @@ export default function Faq({
         }
       >
         {tab.label}
-      </button>
+      </button>,
     );
-  });
+  }
 
-  const panels = allTabs.map(function (tab) {
+  const panels = [];
+
+  for (let t = 0; t < allTabs.length; t++) {
+    const tab = allTabs[t];
     const isActive = tab.id === active;
     const open = openMap[tab.id] === undefined ? 0 : openMap[tab.id];
     const half = Math.ceil(tab.items.length / 2);
     const columns = [tab.items.slice(0, half), tab.items.slice(half)];
+    const columnNodes = [];
 
-    return (
+    for (let c = 0; c < columns.length; c++) {
+      const entries = [];
+
+      for (let j = 0; j < columns[c].length; j++) {
+        const index = c === 0 ? j : half + j;
+        const item = columns[c][j];
+
+        entries.push(
+          <Item
+            key={tab.id + "-" + index}
+            id={uid + "-" + tab.id + "-" + index}
+            q={item.q}
+            a={item.a}
+            open={open === index}
+            onToggle={function () {
+              toggle(tab.id, index);
+            }}
+          />,
+        );
+      }
+
+      columnNodes.push(
+        <div key={c} className="flex flex-col gap-3 md:gap-5">
+          {entries}
+        </div>,
+      );
+    }
+
+    panels.push(
       <div
         key={tab.id}
         ref={function (node) {
@@ -270,46 +293,27 @@ export default function Faq({
           "items-start gap-3 md:grid-cols-2 md:gap-5"
         }
       >
-        {columns.map(function (column, c) {
-          return (
-            <div key={c} className="flex flex-col gap-3 md:gap-5">
-              {column.map(function (item, j) {
-                const index = c === 0 ? j : half + j;
-
-                return (
-                  <Item
-                    key={tab.id + "-" + index}
-                    id={uid + "-" + tab.id + "-" + index}
-                    q={item.q}
-                    a={item.a}
-                    open={open === index}
-                    onToggle={function () {
-                      toggle(tab.id, index);
-                    }}
-                  />
-                );
-              })}
-            </div>
-          );
-        })}
-      </div>
+        {columnNodes}
+      </div>,
     );
-  });
+  }
+
+  const questions = [];
+
+  for (let t = 0; t < tabs.length; t++) {
+    for (let i = 0; i < tabs[t].items.length; i++) {
+      questions.push({
+        "@type": "Question",
+        name: tabs[t].items[i].q,
+        acceptedAnswer: { "@type": "Answer", text: tabs[t].items[i].a },
+      });
+    }
+  }
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: tabs
-      .flatMap(function (tab) {
-        return tab.items;
-      })
-      .map(function (item) {
-        return {
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
-        };
-      }),
+    mainEntity: questions,
   };
 
   return (

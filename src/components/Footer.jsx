@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { gsap, ScrollTrigger, useDeferredGSAP } from "@/lib/gsap";
 import { loadScrollTo, loadSplitText } from "@/lib/gsap-lazy";
@@ -22,13 +21,6 @@ const icons = {
   ),
   tiktok: (
     <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-  ),
-  linkedin: (
-    <>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </>
   ),
 };
 
@@ -72,7 +64,6 @@ export default function Footer({
   year,
   backToTopLabel,
   navLabel,
-  background = null,
 }) {
   const rootRef = useRef(null);
   const bgRef = useRef(null);
@@ -302,8 +293,6 @@ export default function Footer({
     );
   }
 
-  const hasBackground = background && background.src;
-
   return (
     <footer
       id="footer"
@@ -315,23 +304,8 @@ export default function Footer({
         className="pointer-events-none absolute inset-0 -z-10 mask-[linear-gradient(180deg,transparent_0%,black_22%,black_78%,transparent_100%)]"
       >
         <div ref={bgRef} className="absolute inset-x-0 inset-y-[-10%]">
-          {hasBackground ? (
-            <>
-              <Image
-                src={background.src}
-                alt={background.alt || ""}
-                fill
-                sizes="100vw"
-                className="object-cover opacity-40"
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--canvas)_0%,transparent_35%,transparent_65%,var(--canvas)_100%)]"></div>
-            </>
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-[repeating-radial-gradient(ellipse_130%_80%_at_15%_115%,transparent_0px,transparent_17px,var(--line)_18px,transparent_19px)]"></div>
-              <div className="absolute inset-0 bg-[repeating-radial-gradient(ellipse_100%_70%_at_88%_125%,transparent_0px,transparent_21px,var(--primary)_22px,transparent_23px)] opacity-[0.12]"></div>
-            </>
-          )}
+          <div className="absolute inset-0 bg-[repeating-radial-gradient(ellipse_130%_80%_at_15%_115%,transparent_0px,transparent_17px,var(--line)_18px,transparent_19px)]"></div>
+          <div className="absolute inset-0 bg-[repeating-radial-gradient(ellipse_100%_70%_at_88%_125%,transparent_0px,transparent_21px,var(--primary)_22px,transparent_23px)] opacity-[0.12]"></div>
         </div>
       </div>
 

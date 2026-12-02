@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import AppLink from "@/components/AppLink";
 
 const SPIN_ROWS = 6;
 const CYCLE = -(100 * SPIN_ROWS) / (SPIN_ROWS + 2);
@@ -22,12 +23,12 @@ export default function SlotLink({
   className = "",
   active = false,
   trailing = null,
-  triggerRef = null,
+  onNode,
   onPointerEnter,
   onPointerLeave,
   ...rest
 }) {
-  const Tag = as === "button" ? "button" : "a";
+  const Tag = as === "button" ? "button" : AppLink;
   const rootRef = useRef(null);
   const lineRef = useRef(null);
   const lineState = useRef({ l: 50, r: 50 });
@@ -37,8 +38,8 @@ export default function SlotLink({
 
   function setRefs(node) {
     rootRef.current = node;
-    if (triggerRef) {
-      triggerRef.current = node;
+    if (onNode) {
+      onNode(node);
     }
   }
 

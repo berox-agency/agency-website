@@ -102,7 +102,7 @@ export function organizationNode({ locale, description, knowsAbout }) {
     "@id": organizationId(),
     name: "Berox",
     alternateName: ["Berox Agency", "بيروكس"],
-    url: localeBase(locale),
+    url: siteConfig.url,
     description: description,
     logo: {
       "@type": "ImageObject",
@@ -140,10 +140,10 @@ export function homeSchema({ locale, name, description, extraNodes } = {}) {
         {
           "@type": "WebSite",
           "@id": websiteId(),
-          url: url,
+          url: siteConfig.url,
           name: name || "Berox",
           description: description,
-          inLanguage: locale || "en",
+          inLanguage: ["en", "ar"],
           publisher: { "@id": organizationId() },
         },
         {

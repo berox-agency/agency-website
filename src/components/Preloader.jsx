@@ -128,7 +128,7 @@ export default function Preloader({ label }) {
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute h-72 w-72 rounded-full bg-primary/10 blur-3xl md:h-96 md:w-96"
+        className="pointer-events-none absolute h-112 w-112 md:h-160 md:w-160 bg-[radial-gradient(closest-side,rgb(var(--primary-rgb)/0.13)_0%,rgb(var(--primary-rgb)/0.06)_45%,rgb(var(--primary-rgb)/0)_100%)]"
       ></span>
 
       <div className="relative flex flex-col items-center gap-8">

@@ -2,7 +2,7 @@ import { routing } from "@/i18n/routing";
 
 const OG_LOCALES = { en: "en_US", ar: "ar_EG" };
 
-export function buildMetadata({ locale, path, title, description, images }) {
+export function buildMetadata({ locale, path, title, description }) {
   const languages = {};
 
   for (let i = 0; i < routing.locales.length; i++) {
@@ -20,7 +20,7 @@ export function buildMetadata({ locale, path, title, description, images }) {
     }
   }
 
-  let openGraphImages = [
+  const openGraphImages = [
     {
       url: "/og/brand.png",
       width: 1200,
@@ -29,12 +29,7 @@ export function buildMetadata({ locale, path, title, description, images }) {
       alt: locale === "ar" ? "بيروكس | وكالة برمجيات" : "Berox | Software Agency",
     },
   ];
-  let twitterImages = ["/og/brand.png"];
-
-  if (images) {
-    openGraphImages = images;
-    twitterImages = [images[0].url];
-  }
+  const twitterImages = ["/og/brand.png"];
 
   return {
     title: title,

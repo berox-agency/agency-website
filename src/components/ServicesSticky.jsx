@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { ScrollTrigger, useDeferredGSAP } from "@/lib/gsap";
 import SectionHeading from "@/components/SectionHeading";
 import MagneticButton from "@/components/MagneticButton";
+import AppLink from "@/components/AppLink";
 import { ServiceIcon, serviceKeys } from "@/components/ServiceIcons";
 
 function Check() {
@@ -137,7 +138,7 @@ export default function ServicesSticky({
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">{points}</ul>
           <div className="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
-            <a
+            <AppLink
               href={cta.href}
               className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-onprimary shadow-[0_8px_24px_-12px_rgb(var(--primary-rgb)/0.7)] outline-none transition duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:ring-4 focus-visible:ring-primary/40 active:translate-y-0 active:scale-[0.98] sm:h-auto sm:w-auto sm:py-3"
             >
@@ -155,8 +156,8 @@ export default function ServicesSticky({
                 <path d="M5 12h14" />
                 <path d="M13 6l6 6-6 6" />
               </svg>
-            </a>
-            <a
+            </AppLink>
+            <AppLink
               href={serviceHrefs[i]}
               className="group inline-flex h-12 w-full items-center justify-center text-sm font-semibold text-primary outline-none sm:h-auto sm:w-auto"
             >
@@ -164,7 +165,7 @@ export default function ServicesSticky({
                 {learnMore}
               </span>
               <span className="sr-only"> {item.title}</span>
-            </a>
+            </AppLink>
           </div>
         </article>
       </li>,

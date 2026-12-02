@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import AppLink from "@/components/AppLink";
 
 const variants = {
   primary: {
@@ -216,7 +217,7 @@ export default function MagneticButton({
     (attention ? "cta-attention " : "") +
     className;
 
-  const Tag = href === undefined ? "button" : "a";
+  const Tag = href === undefined ? "button" : AppLink;
 
   return (
     <Tag

@@ -47,6 +47,10 @@ const themeScript = `
 
 const preloaderScript = `
 (function () {
+  document.documentElement.classList.add("js");
+  window.__beroxFailsafe = setTimeout(function () {
+    document.documentElement.classList.add("motion-failsafe");
+  }, 10000);
   try {
     var entries = performance.getEntriesByType("navigation");
     var reloaded = entries.length > 0 && entries[0].type === "reload";
@@ -110,7 +114,11 @@ export default async function LocaleLayout({ children, params }) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const clientMessages = { Theme: messages.Theme, Nav: messages.Nav };
+  const clientMessages = {
+    Theme: messages.Theme,
+    Nav: messages.Nav,
+    Error: messages.Error,
+  };
   const loading = await getTranslations({
     locale: locale,
     namespace: "Loading",

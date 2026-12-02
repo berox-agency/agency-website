@@ -11,13 +11,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^[0-9\u0660-\u0669+\-\s().]+$/;
 
 const INPUT =
-  "w-full rounded-2xl border bg-canvas px-4 text-base text-content outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60 focus:border-primary focus:shadow-[0_0_0_3px_rgb(var(--primary-rgb)/0.2)] ";
+  "w-full rounded-2xl border bg-canvas px-4 text-base text-content outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted focus:border-primary focus:shadow-[0_0_0_3px_rgb(var(--primary-rgb)/0.2)] ";
 
 const CHIP =
-  "flex h-11 cursor-pointer items-center rounded-full border border-line bg-canvas px-4 text-sm font-medium text-muted transition-colors duration-300 hover:border-primary/50 hover:text-content peer-checked:border-primary peer-checked:bg-primary peer-checked:text-onprimary peer-checked:hover:text-onprimary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary";
+  "flex h-11 cursor-pointer items-center rounded-full border border-field bg-canvas px-4 text-sm font-medium text-muted transition-colors duration-300 hover:border-primary/50 hover:text-content peer-checked:border-primary peer-checked:bg-primary peer-checked:text-onprimary peer-checked:hover:text-onprimary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary";
 
 const CARD =
-  "flex h-full cursor-pointer flex-col items-center gap-1.5 rounded-2xl border border-line bg-canvas px-4 py-5 text-center transition-[border-color,background-color,box-shadow] duration-300 hover:border-primary/50 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:shadow-[0_0_0_1px_var(--primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary";
+  "flex h-full cursor-pointer flex-col items-center gap-1.5 rounded-2xl border border-field bg-canvas px-4 py-5 text-center transition-[border-color,background-color,box-shadow] duration-300 hover:border-primary/50 peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:shadow-[0_0_0_1px_var(--primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary";
 
 const ICONS = {
   message: (
@@ -228,7 +228,7 @@ function TextField({ field, id, value, error, optional, onChange }) {
     },
     className:
       INPUT +
-      (error ? "border-danger " : "border-line ") +
+      (error ? "border-danger " : "border-field ") +
       (area ? "min-h-32 resize-y py-3.5" : "h-12") +
       (field.type === "time" ? " min-w-0 appearance-none text-start" : "") +
       (ltr ? " rtl:text-end" : ""),
@@ -252,6 +252,7 @@ function TextField({ field, id, value, error, optional, onChange }) {
         <input
           {...common}
           type={field.type}
+          maxLength={field.maxLength}
           inputMode={field.type === "tel" ? "tel" : undefined}
           dir={ltr ? "ltr" : undefined}
         />
@@ -306,8 +307,8 @@ function SelectField({ field, id, value, error, optional, onChange }) {
           className={
             INPUT +
             "h-12 cursor-pointer appearance-none pe-11 " +
-            (error ? "border-danger " : "border-line ") +
-            (value === "" ? "text-muted/80" : "")
+            (error ? "border-danger " : "border-field ") +
+            (value === "" ? "text-muted" : "")
           }
         >
           {options}
@@ -383,7 +384,8 @@ function ChipsField({ field, id, name, value, error, optional, onChange }) {
   );
 }
 
-function FormPanel({ mode, ui, delivery }) {
+function FormPanel({ mode, ui, delivery, titleAs }) {
+  const FormTitle = titleAs;
   const form = mode.form;
   const fields = form.fields;
   const uid = useId();
@@ -478,9 +480,9 @@ function FormPanel({ mode, ui, delivery }) {
         <span className="grid h-16 w-16 place-items-center rounded-full bg-primary text-onprimary">
           <Icon name="check" className="h-8 w-8" />
         </span>
-        <h3 className="text-balance text-2xl font-semibold tracking-tight rtl:tracking-normal md:text-3xl">
+        <FormTitle className="text-balance text-2xl font-semibold tracking-tight rtl:tracking-normal md:text-3xl">
           {done.title}
-        </h3>
+        </FormTitle>
         <p className="max-w-md text-pretty leading-relaxed text-muted">
           {done.text}
         </p>
@@ -526,9 +528,9 @@ function FormPanel({ mode, ui, delivery }) {
   return (
     <div>
       <div className="mb-7 flex flex-col gap-1 md:mb-9">
-        <h3 className="text-xl font-semibold tracking-tight rtl:tracking-normal md:text-2xl">
+        <FormTitle className="text-xl font-semibold tracking-tight rtl:tracking-normal md:text-2xl">
           {form.title}
-        </h3>
+        </FormTitle>
         <p className="text-sm text-muted">{ui.requiredNote}</p>
       </div>
 
@@ -724,7 +726,12 @@ export default function ContactSection({
         aria-labelledby={uid + "-tab-" + mode.id}
         hidden={!selected}
       >
-        <FormPanel mode={mode} ui={ui} delivery={delivery} />
+        <FormPanel
+          mode={mode}
+          ui={ui}
+          delivery={delivery}
+          titleAs={headingAs === "h1" ? "h2" : "h3"}
+        />
       </div>,
     );
   }
@@ -763,7 +770,7 @@ export default function ContactSection({
           <div className="motion-hide relative isolate overflow-hidden rounded-4xl border border-line bg-surface p-5 sm:p-8 md:p-12">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -inset-e-24 -z-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl"
+              className="pointer-events-none absolute -top-44 -inset-e-44 -z-10 h-112 w-112 bg-[radial-gradient(closest-side,rgb(var(--primary-rgb)/0.13)_0%,rgb(var(--primary-rgb)/0.06)_45%,rgb(var(--primary-rgb)/0)_100%)]"
             ></span>
             {panels}
           </div>
