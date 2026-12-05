@@ -5,8 +5,6 @@ const MIN_HALF_WIDTH = 2800;
 
 const FADE =
   "linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%)";
-const BLUR_LEFT = "linear-gradient(to right, #000 0%, transparent 100%)";
-const BLUR_RIGHT = "linear-gradient(to left, #000 0%, transparent 100%)";
 
 function splitRows(items, rows) {
   const result = [];
@@ -183,17 +181,6 @@ export default function TechMarquee({
       >
         {rowItems}
       </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[14%] backdrop-blur-[6px]"
-        style={{ maskImage: BLUR_LEFT, WebkitMaskImage: BLUR_LEFT }}
-      ></div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[14%] backdrop-blur-[6px]"
-        style={{ maskImage: BLUR_RIGHT, WebkitMaskImage: BLUR_RIGHT }}
-      ></div>
     </div>
   );
 }

@@ -12,10 +12,6 @@ const PREFETCH_DELAY = 1200;
 const ARABIC_FONT =
   "var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif";
 
-function motionAllowed() {
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function SwitchOverlay({ label }) {
   return createPortal(
     <div
@@ -80,9 +76,6 @@ export default function LanguageSwitcher() {
   }, []);
 
   const spinGlobe = contextSafe(function () {
-    if (!motionAllowed()) {
-      return;
-    }
     gsap.to(globeRef.current, {
       rotate: "+=360",
       duration: 1.1,

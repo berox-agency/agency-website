@@ -443,13 +443,10 @@ function FormPanel({ mode, ui, delivery, titleAs }) {
       return;
     }
 
-    if (trapRef.current && trapRef.current.value !== "") {
-      setStatus("success");
-      return;
-    }
-
+    const suspect = Boolean(trapRef.current && trapRef.current.value !== "");
     const entries = buildEntries(fields, values);
     const payload = {
+      suspect: suspect,
       mode: mode.id,
       subject: form.subject,
       text: buildContactText(form.intro, entries),
@@ -547,7 +544,7 @@ function FormPanel({ mode, ui, delivery, titleAs }) {
           <input
             ref={trapRef}
             type="text"
-            name="company_url"
+            name="zq_note"
             tabIndex={-1}
             autoComplete="off"
             defaultValue=""
@@ -629,7 +626,7 @@ export default function ContactSection({
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         gsap.fromTo(
           panel,
           { y: 18, autoAlpha: 0 },

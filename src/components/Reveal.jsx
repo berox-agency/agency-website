@@ -20,10 +20,6 @@ export default function Reveal({
         return undefined;
       }
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return undefined;
-      }
-
       const played = [];
 
       function play() {

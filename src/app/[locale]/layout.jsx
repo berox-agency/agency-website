@@ -10,6 +10,7 @@ import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
 import SmoothAnchors from "@/components/SmoothAnchors";
 import ScrollRefresh from "@/components/ScrollRefresh";
+import HtmlSync from "@/components/HtmlSync";
 import Preloader from "@/components/Preloader";
 import OrganizationJsonLd from "@/components/OrganizationJsonLd";
 import "../globals.css";
@@ -47,7 +48,6 @@ const themeScript = `
 
 const preloaderScript = `
 (function () {
-  document.documentElement.classList.add("js");
   window.__beroxFailsafe = setTimeout(function () {
     document.documentElement.classList.add("motion-failsafe");
   }, 10000);
@@ -129,7 +129,7 @@ export default async function LocaleLayout({ children, params }) {
     <html
       lang={locale}
       dir={dir}
-      className={inter.variable + " " + plexArabic.variable}
+      className={inter.variable + " " + plexArabic.variable + " js"}
       suppressHydrationWarning
     >
       <head>
@@ -143,6 +143,7 @@ export default async function LocaleLayout({ children, params }) {
       <body className="min-h-screen bg-canvas text-content antialiased">
         <OrganizationJsonLd locale={locale} />
         <NextIntlClientProvider messages={clientMessages}>
+          <HtmlSync />
           <Preloader label={loading("label")} />
           <SmoothAnchors />
           <ScrollRefresh />

@@ -10,7 +10,6 @@ import {
 } from "@/lib/dot-waves";
 
 const FADE = 0.45;
-const FADE_REDUCED = 0.05;
 
 function readPalette(el) {
   const style = getComputedStyle(el);
@@ -42,7 +41,6 @@ export default function DotWaves({ spacing = 28, className = "" }) {
       }
 
       const renderer = createRenderer(makeCanvas);
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       const pointer = { x: 0, y: 0, inside: false };
 
       let current = readPalette(canvas);
@@ -60,7 +58,7 @@ export default function DotWaves({ spacing = 28, className = "" }) {
           ctx,
           pointer,
           dt,
-          reduced.matches ? FADE_REDUCED : FADE,
+          FADE,
         );
       }
 
@@ -164,13 +162,7 @@ export default function DotWaves({ spacing = 28, className = "" }) {
       const themeObserver = new MutationObserver(function () {
         target = readPalette(canvas);
 
-        if (reduced.matches) {
-          current = clonePalette(target);
-          renderer.setLut(buildLut(current));
-          paint(0);
-        } else {
-          wake();
-        }
+        wake();
       });
       themeObserver.observe(document.documentElement, {
         attributes: true,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -11,17 +11,30 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import MagneticButton from "@/components/MagneticButton";
 import AppLink from "@/components/AppLink";
 
-function motionAllowed() {
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 const mobileItemClass =
   "group flex w-full cursor-pointer items-center py-1.5 text-start text-[length:clamp(1.75rem,7.5dvh,3.5rem)] font-semibold leading-[1.05] tracking-tight transition-colors duration-300 hover:text-primary active:text-primary rtl:tracking-normal";
 
 const mobileBarClass =
   "h-px w-0 shrink-0 bg-primary transition-[width,margin] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:me-4 group-hover:w-10 group-active:me-4 group-active:w-10";
 
+function subscribeNothing() {
+  return function () {};
+}
+
+function isNotFacebookOrInstagram() {
+  return !/FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(navigator.userAgent);
+}
+
+function notFrostedOnServer() {
+  return false;
+}
+
 export default function Navbar({ links, cta, menuLabel, closeLabel }) {
+  const frosted = useSyncExternalStore(
+    subscribeNothing,
+    isNotFacebookOrInstagram,
+    notFrostedOnServer,
+  );
   const t = useTranslations("Nav");
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -47,7 +60,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         gsap.from(navRef.current, {
           autoAlpha: 0,
           y: -24,
@@ -72,34 +85,28 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
     }
 
     const items = panel.querySelectorAll("[data-service-item]");
-    const ok = motionAllowed();
-
     gsap.to(panel, {
       autoAlpha: 1,
       y: 0,
       scale: 1,
-      duration: ok ? 0.55 : 0,
+      duration: 0.55,
       ease: "back.out(1.5)",
       overwrite: "auto",
     });
 
-    if (ok) {
-      gsap.fromTo(
-        items,
-        { autoAlpha: 0, y: 12 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.5,
-          ease: "power3.out",
-          stagger: 0.045,
-          delay: 0.05,
-          overwrite: "auto",
-        },
-      );
-    } else {
-      gsap.set(items, { autoAlpha: 1, y: 0 });
-    }
+    gsap.fromTo(
+      items,
+      { autoAlpha: 0, y: 12 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.5,
+        ease: "power3.out",
+        stagger: 0.045,
+        delay: 0.05,
+        overwrite: "auto",
+      },
+    );
   });
 
   const hideServices = contextSafe(function () {
@@ -113,7 +120,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
       autoAlpha: 0,
       y: 8,
       scale: 0.98,
-      duration: motionAllowed() ? 0.2 : 0,
+      duration: 0.2,
       ease: "power2.in",
       overwrite: "auto",
     });
@@ -165,7 +172,7 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         const items = overlayRef.current.querySelectorAll("[data-menu-item]");
         gsap.from(overlayRef.current, {
           autoAlpha: 0,
@@ -419,7 +426,12 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
               ref={panelRef}
               className="pointer-events-auto invisible pt-2 opacity-0"
             >
-              <div className="rounded-card border border-line bg-canvas/95 p-2 shadow-2xl shadow-black/25 backdrop-blur-xl">
+              <div
+                className={
+                  "rounded-card border border-line p-2 shadow-2xl shadow-black/25 " +
+                  (frosted ? "bg-canvas/75 backdrop-blur-xl" : "bg-canvas/95")
+                }
+              >
                 <div className="grid grid-cols-2 gap-1.5">{serviceItems}</div>
               </div>
             </div>
@@ -457,7 +469,12 @@ export default function Navbar({ links, cta, menuLabel, closeLabel }) {
           aria-hidden="true"
           data-scrolled="false"
           data-menu={open ? "open" : "closed"}
-          className="pointer-events-none absolute inset-0 border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[menu=closed]:data-[scrolled=true]:border-line data-[menu=closed]:data-[scrolled=true]:bg-canvas/90 data-[menu=closed]:data-[scrolled=true]:backdrop-blur-xl data-[menu=closed]:data-[scrolled=true]:backdrop-saturate-150"
+          className={
+            "pointer-events-none absolute inset-0 border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[menu=closed]:data-[scrolled=true]:border-line " +
+            (frosted
+              ? "data-[menu=closed]:data-[scrolled=true]:bg-canvas/70 data-[menu=closed]:data-[scrolled=true]:backdrop-blur-xl data-[menu=closed]:data-[scrolled=true]:backdrop-saturate-150"
+              : "data-[menu=closed]:data-[scrolled=true]:bg-canvas/96")
+          }
         ></div>
 
         <div className="relative mx-auto flex h-20 max-w-site items-center px-6 md:px-10">

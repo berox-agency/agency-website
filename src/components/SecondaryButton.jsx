@@ -29,7 +29,7 @@ export default function SecondaryButton({
   ...rest
 }) {
   const classes =
-    "group relative inline-flex [--btn-h:clamp(2.75rem,7svh,3.25rem)] h-(--btn-h) w-max shrink-0 cursor-pointer items-center justify-center gap-4 self-center whitespace-nowrap rounded-full border border-line bg-surface/80 p-1 ps-6 text-[0.9375rem] font-semibold text-content backdrop-blur-md transition-[border-color,box-shadow,background-color,transform] duration-500 hover:border-primary/60 hover:bg-surface hover:shadow-[0_10px_40px_-14px_var(--primary)] focus-visible:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.97] sm:text-sm " +
+    "group relative inline-flex [--btn-h:clamp(2.75rem,7svh,3.25rem)] h-(--btn-h) w-max shrink-0 cursor-pointer items-center justify-center gap-4 self-center whitespace-nowrap rounded-full border border-line bg-surface/80 p-1 ps-6 text-[0.9375rem] font-semibold text-content transition-[border-color,box-shadow,background-color,transform] duration-500 hover:border-primary/60 hover:bg-surface hover:shadow-[0_10px_40px_-14px_var(--primary)] focus-visible:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.97] sm:text-sm " +
     className;
 
   return (

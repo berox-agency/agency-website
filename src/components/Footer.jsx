@@ -76,7 +76,7 @@ export default function Footer({
     function (context, safe) {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         let tl = null;
         let played = false;
 
@@ -189,11 +189,6 @@ export default function Footer({
   );
 
   const scrollToTop = contextSafe(function () {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.scrollTo(0, 0);
-      return;
-    }
-
     const distance = window.scrollY;
 
     loadScrollTo().then(

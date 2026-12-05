@@ -144,7 +144,7 @@ export default function Faq({
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         const vars = {
           y: 28,
           autoAlpha: 0,

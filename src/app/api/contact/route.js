@@ -1,5 +1,7 @@
 import { siteConfig } from "@/config/site";
 
+export const dynamic = "force-dynamic";
+
 const RESEND_URL = "https://api.resend.com/emails";
 const MAX_BODY = 12000;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -87,6 +89,12 @@ function limited(ip) {
 }
 
 function sameOrigin(request) {
+  const site = request.headers.get("sec-fetch-site");
+
+  if (site) {
+    return site === "same-origin";
+  }
+
   const origin = request.headers.get("origin");
   const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
 
@@ -127,10 +135,16 @@ async function sendEmail(apiKey, message) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(message),
+      signal: AbortSignal.timeout(8000),
     });
+
+    if (!response.ok) {
+      console.error("contact: Resend rejected the email", response.status, await response.text());
+    }
 
     return response.ok;
   } catch (error) {
+    console.error("contact: could not reach Resend");
     return false;
   }
 }
@@ -180,11 +194,14 @@ function entryValue(entries, name) {
   return "";
 }
 
-function buildEmail(mode, entries) {
+function buildEmail(mode, entries, suspect) {
   const fullName = entryValue(entries, "fullName");
   const subject = oneLine(
-    "[Berox website] " + SUBJECTS[mode] + (fullName ? " - " + fullName : ""),
-  ).slice(0, 150);
+    (suspect ? "[POSSIBLE SPAM] " : "") +
+      "[Berox website] " +
+      SUBJECTS[mode] +
+      (fullName ? " - " + fullName : ""),
+  ).slice(0, 170);
   const lines = [];
   const rows = [];
 
@@ -231,6 +248,12 @@ export async function POST(request) {
     return reply(429, { ok: false });
   }
 
+  const declared = Number(request.headers.get("content-length"));
+
+  if (declared > MAX_BODY) {
+    return reply(413, { ok: false });
+  }
+
   const raw = await request.text();
 
   if (raw.length > MAX_BODY) {
@@ -267,7 +290,7 @@ export async function POST(request) {
     return reply(400, { ok: false });
   }
 
-  const built = buildEmail(body.mode, entries);
+  const built = buildEmail(body.mode, entries, body.suspect === true);
   const message = {
     from: process.env.CONTACT_FROM || "Berox Website <onboarding@resend.dev>",
     to: [process.env.CONTACT_TO || siteConfig.email],

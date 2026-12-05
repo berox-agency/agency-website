@@ -49,7 +49,7 @@ export default function MagneticButton({
       const fill = fillRef.current;
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         let moveX = null;
         let moveY = null;
         const state = { x: 0, y: 0, r: 0 };
@@ -165,7 +165,7 @@ export default function MagneticButton({
         };
       });
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         function onDown() {
           gsap.to(el, {
             scale: 0.96,

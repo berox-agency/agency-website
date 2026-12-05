@@ -4,10 +4,6 @@ import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-function motionAllowed() {
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 export default function ThemeToggle() {
   const t = useTranslations("Theme");
   const rootRef = useRef(null);
@@ -15,9 +11,6 @@ export default function ThemeToggle() {
   const { contextSafe } = useGSAP({ scope: rootRef });
 
   const playSwap = contextSafe(function () {
-    if (!motionAllowed()) {
-      return;
-    }
     gsap.fromTo(
       iconRef.current,
       { rotate: -120, scale: 0.5 },
@@ -32,9 +25,6 @@ export default function ThemeToggle() {
   });
 
   const hoverIn = contextSafe(function () {
-    if (!motionAllowed()) {
-      return;
-    }
     gsap.to(iconRef.current, {
       rotate: 20,
       duration: 0.45,
@@ -44,9 +34,6 @@ export default function ThemeToggle() {
   });
 
   const hoverOut = contextSafe(function () {
-    if (!motionAllowed()) {
-      return;
-    }
     gsap.to(iconRef.current, {
       rotate: 0,
       duration: 0.6,

@@ -10,7 +10,7 @@ export default function SectionDivider({ className = "" }) {
     function () {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         const lines = rootRef.current.querySelectorAll("[data-line]");
         const mark = rootRef.current.querySelector("[data-mark]");
         const timeline = gsap.timeline({

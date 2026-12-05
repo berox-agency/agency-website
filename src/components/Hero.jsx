@@ -58,7 +58,7 @@ export default function Hero({
     function () {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         const lines = headlineRef.current.querySelectorAll("[data-line]");
         const tl = gsap.timeline();
 

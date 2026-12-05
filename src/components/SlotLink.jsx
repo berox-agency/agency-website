@@ -9,10 +9,6 @@ const CYCLE = -(100 * SPIN_ROWS) / (SPIN_ROWS + 2);
 const ROW = "1.3em";
 const ARABIC = /[\u0600-\u06FF]/;
 
-function motionOk() {
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function mouseCanHover() {
   return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
@@ -129,7 +125,7 @@ export default function SlotLink({
       onPointerEnter(event);
     }
 
-    if (event.pointerType !== "mouse" || !mouseCanHover() || !motionOk()) {
+    if (event.pointerType !== "mouse" || !mouseCanHover()) {
       return;
     }
 
@@ -143,7 +139,7 @@ export default function SlotLink({
       onPointerLeave(event);
     }
 
-    if (event.pointerType !== "mouse" || !mouseCanHover() || !motionOk()) {
+    if (event.pointerType !== "mouse" || !mouseCanHover()) {
       return;
     }
 
@@ -160,13 +156,6 @@ export default function SlotLink({
       activeRef.current = active;
 
       if (!lineRef.current) {
-        return;
-      }
-
-      if (!motionOk()) {
-        lineRef.current.style.clipPath = active
-          ? "inset(0 0% 0 0%)"
-          : "inset(0 50% 0 50%)";
         return;
       }
 

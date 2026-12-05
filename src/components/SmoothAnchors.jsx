@@ -30,10 +30,6 @@ export default function SmoothAnchors() {
         return;
       }
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-      }
-
       const link = event.target.closest("a[href^='#']");
 
       if (!link) {

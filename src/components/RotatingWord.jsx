@@ -34,7 +34,7 @@ export default function RotatingWord({ words }) {
     function () {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", function () {
+      mm.add("all", function () {
         const track = trackRef.current;
         const els = [];
 
